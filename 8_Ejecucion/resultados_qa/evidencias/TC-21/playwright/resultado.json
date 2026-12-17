@@ -1,0 +1,514 @@
+{
+  "caso": "TC-21",
+  "herramienta": "Playwright 1.66.0",
+  "navegador": "Google Chrome instalado (channel chrome)",
+  "resultado": "PASSED",
+  "inicio": "2026-12-16T00:41:56.759",
+  "duracion_ms": 3591,
+  "filas": [
+    {
+      "fila": "F1: constancia de un pago CONFIRMADO",
+      "resultado": "PASSED",
+      "estado_playwright": "passed",
+      "inicio": "2026-12-16T00:41:56.759",
+      "duracion_ms": 489,
+      "comprobaciones": [
+        {
+          "comprobacion": "Estado del pago 0000000004",
+          "esperado": "CONFIRMADO",
+          "obtenido": "CONFIRMADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "El número de operación tiene 10 dígitos",
+          "esperado": "true",
+          "obtenido": "true",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP de la descarga",
+          "esperado": "200",
+          "obtenido": "200",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "El archivo es un PDF",
+          "esperado": "%PDF-",
+          "obtenido": "%PDF-",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Número de operación en el PDF",
+          "esperado": "0000000004",
+          "obtenido": "0000000004",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado en el PDF",
+          "esperado": "Confirmado",
+          "obtenido": "Confirmado",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Entidad en el PDF",
+          "esperado": "Luz Andina",
+          "obtenido": "Luz Andina",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Número de recibo en el PDF",
+          "esperado": "LUZ-0004",
+          "obtenido": "LUZ-0004",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto del recibo en el PDF",
+          "esperado": "S/ 120.00",
+          "obtenido": "S/ 120.00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Comisión en el PDF",
+          "esperado": "S/ 1.50",
+          "obtenido": "S/ 1.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fecha y hora de inicio en el PDF",
+          "esperado": "31/03/2026 20:30:00",
+          "obtenido": "31/03/2026 20:30:00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fecha y hora de confirmación en el PDF",
+          "esperado": "31/03/2026 20:30:02",
+          "obtenido": "31/03/2026 20:30:02",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Marca ANULADO",
+          "esperado": "false",
+          "obtenido": "false",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [
+        "Números 0000000123 y 0000000124: se usan los que asigna la web, como permite CP-04. AGU-0001 se ajustó a S/ 45.00. Los otros 4 pagos son de recibos creados para la prueba.",
+        "Texto del PDF: PagaRuna / Constancia de pago / Número de operación / 0000000004 / Estado / Confirmado / Entidad / Luz Andina / Número de recibo / LUZ-0004 / Monto del recibo / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Fecha y hora de inicio / 31/03/2026 20:30:00 / Fecha y hora de confirmación / 31/03/2026 20:30:02 / Todas las horas son de Lima (UTC-5)."
+      ],
+      "archivos": [
+        "F1_historial.png",
+        "F1_constancia.pdf"
+      ],
+      "errores": []
+    },
+    {
+      "fila": "F2: segunda descarga del mismo pago",
+      "resultado": "PASSED",
+      "estado_playwright": "passed",
+      "inicio": "2026-12-16T00:42:13.147",
+      "duracion_ms": 396,
+      "comprobaciones": [
+        {
+          "comprobacion": "HTTP de la descarga",
+          "esperado": "200",
+          "obtenido": "200",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "El archivo es un PDF",
+          "esperado": "%PDF-",
+          "obtenido": "%PDF-",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Número de operación en el PDF",
+          "esperado": "0000000004",
+          "obtenido": "0000000004",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado en el PDF",
+          "esperado": "Confirmado",
+          "obtenido": "Confirmado",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Entidad en el PDF",
+          "esperado": "Luz Andina",
+          "obtenido": "Luz Andina",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Número de recibo en el PDF",
+          "esperado": "LUZ-0004",
+          "obtenido": "LUZ-0004",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto del recibo en el PDF",
+          "esperado": "S/ 120.00",
+          "obtenido": "S/ 120.00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Comisión en el PDF",
+          "esperado": "S/ 1.50",
+          "obtenido": "S/ 1.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fecha y hora de inicio en el PDF",
+          "esperado": "31/03/2026 20:30:00",
+          "obtenido": "31/03/2026 20:30:00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fecha y hora de confirmación en el PDF",
+          "esperado": "31/03/2026 20:30:02",
+          "obtenido": "31/03/2026 20:30:02",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mismo contenido que la primera descarga",
+          "esperado": "true",
+          "obtenido": "true",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [
+        "Texto del PDF: PagaRuna / Constancia de pago / Número de operación / 0000000004 / Estado / Confirmado / Entidad / Luz Andina / Número de recibo / LUZ-0004 / Monto del recibo / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Fecha y hora de inicio / 31/03/2026 20:30:00 / Fecha y hora de confirmación / 31/03/2026 20:30:02 / Todas las horas son de Lima (UTC-5)."
+      ],
+      "archivos": [
+        "F2_constancia.pdf"
+      ],
+      "errores": []
+    },
+    {
+      "fila": "F3: constancia de un pago ANULADO",
+      "resultado": "PASSED",
+      "estado_playwright": "passed",
+      "inicio": "2026-12-16T00:42:13.545",
+      "duracion_ms": 424,
+      "comprobaciones": [
+        {
+          "comprobacion": "Estado del pago 0000000001",
+          "esperado": "ANULADO",
+          "obtenido": "ANULADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP de la descarga",
+          "esperado": "200",
+          "obtenido": "200",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "El archivo es un PDF",
+          "esperado": "%PDF-",
+          "obtenido": "%PDF-",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Número de operación en el PDF",
+          "esperado": "0000000001",
+          "obtenido": "0000000001",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado en el PDF",
+          "esperado": "Anulado",
+          "obtenido": "Anulado",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Entidad en el PDF",
+          "esperado": "Aguas del Valle",
+          "obtenido": "Aguas del Valle",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Número de recibo en el PDF",
+          "esperado": "AGU-0001",
+          "obtenido": "AGU-0001",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto del recibo en el PDF",
+          "esperado": "S/ 45.00",
+          "obtenido": "S/ 45.00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Comisión en el PDF",
+          "esperado": "S/ 1.50",
+          "obtenido": "S/ 1.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fecha y hora de inicio en el PDF",
+          "esperado": "31/03/2026 10:00:00",
+          "obtenido": "31/03/2026 10:00:00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fecha y hora de anulación en el PDF",
+          "esperado": "31/03/2026 11:00:00",
+          "obtenido": "31/03/2026 11:00:00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Marca ANULADO",
+          "esperado": "true",
+          "obtenido": "true",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [
+        "Texto del PDF: PagaRuna / Constancia de pago / ANULADO / Número de operación / 0000000001 / Estado / Anulado / Entidad / Aguas del Valle / Número de recibo / AGU-0001 / Monto del recibo / S/ 45.00 / Comisión / S/ 1.50 / Total / S/ 46.50 / Fecha y hora de inicio / 31/03/2026 10:00:00 / Fecha y hora de confirmación / 31/03/2026 10:00:00 / Fecha y hora de anulación / 31/03/2026 11:00:00 / Todas las horas son de Lima (UTC-5). / Este pago fue anulado y el dinero se devolvió al cliente."
+      ],
+      "archivos": [
+        "F3_constancia.pdf"
+      ],
+      "errores": []
+    },
+    {
+      "fila": "F4: sin constancia para un pago EN_PROCESO",
+      "resultado": "PASSED",
+      "estado_playwright": "passed",
+      "inicio": "2026-12-16T00:42:13.972",
+      "duracion_ms": 514,
+      "comprobaciones": [
+        {
+          "comprobacion": "Estado del pago 0000000005",
+          "esperado": "EN_PROCESO",
+          "obtenido": "EN_PROCESO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Botón de constancia en el historial",
+          "esperado": "0",
+          "obtenido": "0",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Botón de constancia en el detalle",
+          "esperado": "0",
+          "obtenido": "0",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "422",
+          "obtenido": "422",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Solo hay constancia para pagos confirmados o anulados.",
+          "obtenido": "Solo hay constancia para pagos confirmados o anulados.",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [
+        "La pantalla no ofrece la descarga. El pedido se hizo directo desde el navegador, con la misma cuenta."
+      ],
+      "archivos": [
+        "F4_en_proceso.png"
+      ],
+      "errores": []
+    },
+    {
+      "fila": "F5: sin constancia para un pago RECHAZADO",
+      "resultado": "PASSED",
+      "estado_playwright": "passed",
+      "inicio": "2026-12-16T00:42:14.488",
+      "duracion_ms": 482,
+      "comprobaciones": [
+        {
+          "comprobacion": "Estado del pago 0000000003",
+          "esperado": "RECHAZADO",
+          "obtenido": "RECHAZADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Botón de constancia en el historial",
+          "esperado": "0",
+          "obtenido": "0",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Botón de constancia en el detalle",
+          "esperado": "0",
+          "obtenido": "0",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "422",
+          "obtenido": "422",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Solo hay constancia para pagos confirmados o anulados.",
+          "obtenido": "Solo hay constancia para pagos confirmados o anulados.",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [
+        "La pantalla no ofrece la descarga. El pedido se hizo directo desde el navegador, con la misma cuenta."
+      ],
+      "archivos": [
+        "F5_rechazado.png"
+      ],
+      "errores": []
+    },
+    {
+      "fila": "F6: sin constancia para un pago PENDIENTE_CONFIRMACION",
+      "resultado": "PASSED",
+      "estado_playwright": "passed",
+      "inicio": "2026-12-16T00:42:14.973",
+      "duracion_ms": 493,
+      "comprobaciones": [
+        {
+          "comprobacion": "Estado del pago 0000000006",
+          "esperado": "PENDIENTE_CONFIRMACION",
+          "obtenido": "PENDIENTE_CONFIRMACION",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Botón de constancia en el historial",
+          "esperado": "0",
+          "obtenido": "0",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Botón de constancia en el detalle",
+          "esperado": "0",
+          "obtenido": "0",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "422",
+          "obtenido": "422",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Solo hay constancia para pagos confirmados o anulados.",
+          "obtenido": "Solo hay constancia para pagos confirmados o anulados.",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [
+        "La pantalla no ofrece la descarga. El pedido se hizo directo desde el navegador, con la misma cuenta."
+      ],
+      "archivos": [
+        "F6_pendiente_confirmacion.png"
+      ],
+      "errores": []
+    },
+    {
+      "fila": "F7: sin constancia para un pago REVERTIDO",
+      "resultado": "PASSED",
+      "estado_playwright": "passed",
+      "inicio": "2026-12-16T00:42:15.468",
+      "duracion_ms": 443,
+      "comprobaciones": [
+        {
+          "comprobacion": "Estado del pago 0000000002",
+          "esperado": "REVERTIDO",
+          "obtenido": "REVERTIDO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Botón de constancia en el historial",
+          "esperado": "0",
+          "obtenido": "0",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Botón de constancia en el detalle",
+          "esperado": "0",
+          "obtenido": "0",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "422",
+          "obtenido": "422",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Solo hay constancia para pagos confirmados o anulados.",
+          "obtenido": "Solo hay constancia para pagos confirmados o anulados.",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [
+        "La pantalla no ofrece la descarga. El pedido se hizo directo desde el navegador, con la misma cuenta."
+      ],
+      "archivos": [
+        "F7_revertido.png"
+      ],
+      "errores": []
+    },
+    {
+      "fila": "En conjunto: los PDF no traen el nombre del titular ni el código de cliente",
+      "resultado": "PASSED",
+      "estado_playwright": "passed",
+      "inicio": "2026-12-16T00:42:15.913",
+      "duracion_ms": 350,
+      "comprobaciones": [
+        {
+          "comprobacion": "PDF revisados",
+          "esperado": "3",
+          "obtenido": "3",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "F1_constancia.pdf: trae el nombre del titular",
+          "esperado": "false",
+          "obtenido": "false",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "F1_constancia.pdf: trae el código de cliente",
+          "esperado": "false",
+          "obtenido": "false",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "F2_constancia.pdf: trae el nombre del titular",
+          "esperado": "false",
+          "obtenido": "false",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "F2_constancia.pdf: trae el código de cliente",
+          "esperado": "false",
+          "obtenido": "false",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "F3_constancia.pdf: trae el nombre del titular",
+          "esperado": "false",
+          "obtenido": "false",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "F3_constancia.pdf: trae el código de cliente",
+          "esperado": "false",
+          "obtenido": "false",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "errores": []
+    }
+  ]
+}

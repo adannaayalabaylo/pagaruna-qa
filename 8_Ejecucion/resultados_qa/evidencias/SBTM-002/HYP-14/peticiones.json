@@ -1,0 +1,554 @@
+{
+ "sesion": "SBTM-002",
+ "hipotesis": "HYP-14",
+ "titulo": "Un tercero bloquea la cuenta",
+ "inicio": "2026-12-16T05:49:17.140Z",
+ "fin": "2026-12-16T05:49:24.712Z",
+ "observaciones": [
+  {
+   "hora": "00:49:21",
+   "que": "5 ingresos con contraseña incorrecta",
+   "obtenido": [
+    [
+     401,
+     "Correo o contraseña incorrectos."
+    ],
+    [
+     401,
+     "Correo o contraseña incorrectos."
+    ],
+    [
+     401,
+     "Correo o contraseña incorrectos."
+    ],
+    [
+     401,
+     "Correo o contraseña incorrectos."
+    ],
+    [
+     401,
+     "Correo o contraseña incorrectos."
+    ]
+   ]
+  },
+  {
+   "hora": "00:49:21",
+   "que": "Adanna sigue consultando",
+   "obtenido": " / Recibos de Rosa Ñ. / LUZ-0004 / Periodo 2026-04 · Vence 15/05/2026 / S/ 120.00 / Pagar"
+  },
+  {
+   "hora": "00:49:22",
+   "que": "Ingreso nuevo con la contraseña correcta",
+   "obtenido": [
+    423,
+    "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+   ]
+  },
+  {
+   "hora": "00:49:23",
+   "que": "Variante: Adanna paga con la cuenta bloqueada",
+   "obtenido": "Estado de tu pago / Pago confirmado. Número de operación: 0000000001. / Estado /"
+  },
+  {
+   "hora": "00:49:23",
+   "que": "Correos de aviso a Adanna",
+   "obtenido": [
+    "Tu pago está confirmado"
+   ]
+  },
+  {
+   "hora": "00:49:24",
+   "que": "Variante: Adanna cierra sesión y quiere volver",
+   "obtenido": [
+    423,
+    "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+   ]
+  },
+  {
+   "hora": "00:49:24",
+   "que": "Variante: a los 14:59 y a los 15:00 del bloqueo",
+   "obtenido": [
+    423,
+    200
+   ]
+  },
+  {
+   "hora": "00:49:24",
+   "que": "Variante: el tercero la bloquea otra vez al terminar",
+   "obtenido": [
+    423,
+    "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+   ]
+  }
+ ],
+ "notas": [],
+ "peticiones": [
+  {
+   "hora": "2026-12-16T05:49:17.140Z",
+   "origen": "herramienta de QA",
+   "metodo": "POST",
+   "ruta": "/qa/reiniciar",
+   "cuerpo": {
+    "fechaHora": "2026-03-31T15:00:00",
+    "congelado": true
+   },
+   "http": 200,
+   "ms": 7,
+   "respuesta": {
+    "fechaHora": "2026-03-31T15:00:00.000-05:00",
+    "congelado": true,
+    "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:17.381Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:17.425Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades",
+   "http": 200,
+   "respuesta": {
+    "entidades": [
+     {
+      "codigo": "LUZ",
+      "nombre": "Luz Andina",
+      "digitos": 8
+     },
+     {
+      "codigo": "AGU",
+      "nombre": "Aguas del Valle",
+      "digitos": 8
+     },
+     {
+      "codigo": "EDU",
+      "nombre": "Instituto Amaru",
+      "digitos": 8
+     },
+     {
+      "codigo": "INT",
+      "nombre": "RedNube",
+      "digitos": 10
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:17.425Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:18.158Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 401,
+   "respuesta": {
+    "mensaje": "Correo o contraseña incorrectos."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:18.763Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 401,
+   "respuesta": {
+    "mensaje": "Correo o contraseña incorrectos."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:19.387Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 401,
+   "respuesta": {
+    "mensaje": "Correo o contraseña incorrectos."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:19.987Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 401,
+   "respuesta": {
+    "mensaje": "Correo o contraseña incorrectos."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:20.598Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 401,
+   "respuesta": {
+    "mensaje": "Correo o contraseña incorrectos."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:21.176Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678902",
+   "http": 200,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678902",
+    "titular": "Rosa Ñ.",
+    "recibos": [
+     {
+      "numero": "LUZ-0004",
+      "periodo": "2026-04",
+      "vencimiento": "2026-05-15",
+      "monto": 120,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:21.894Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 423,
+   "respuesta": {
+    "mensaje": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:22.462Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:22.491Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/pagos",
+   "clave": "43241301-881f-4085-b5fc-8cb58e9c1f4c",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "numeroRecibo": "LUZ-0004",
+    "monto": 120
+   },
+   "http": 201,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "d276ebe5-d14f-4de9-8bc0-f25a8a6aa20a",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:23.516Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/d276ebe5-d14f-4de9-8bc0-f25a8a6aa20a",
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "d276ebe5-d14f-4de9-8bc0-f25a8a6aa20a",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:23.839Z",
+   "origen": "herramienta de QA",
+   "metodo": "GET",
+   "ruta": "/qa/correos?para=adanna.prueba@example.com",
+   "http": 200,
+   "ms": 8,
+   "respuesta": {
+    "correos": [
+     {
+      "fechaHora": "2026-03-31T15:00:00.000-05:00",
+      "para": "adanna.prueba@example.com",
+      "asunto": "Tu pago está confirmado",
+      "texto": "Operación 0000000001. Estado: CONFIRMADO.",
+      "numeroOperacion": "0000000001"
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:23.858Z",
+   "origen": "navegador",
+   "metodo": "DELETE",
+   "ruta": "/api/v1/sesiones/actual",
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Sesión cerrada."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:24.366Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 423,
+   "ms": 34,
+   "respuesta": {
+    "mensaje": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:24.400Z",
+   "origen": "herramienta de QA",
+   "metodo": "POST",
+   "ruta": "/qa/reloj",
+   "cuerpo": {
+    "avanzar": {
+     "minutos": 14,
+     "segundos": 59
+    }
+   },
+   "http": 200,
+   "ms": 7,
+   "respuesta": {
+    "fechaHora": "2026-03-31T15:14:59.000-05:00",
+    "congelado": true
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:24.407Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 423,
+   "ms": 39,
+   "respuesta": {
+    "mensaje": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:24.446Z",
+   "origen": "herramienta de QA",
+   "metodo": "POST",
+   "ruta": "/qa/reloj",
+   "cuerpo": {
+    "avanzar": {
+     "minutos": 0,
+     "segundos": 1
+    }
+   },
+   "http": 200,
+   "ms": 5,
+   "respuesta": {
+    "fechaHora": "2026-03-31T15:15:00.000-05:00",
+    "congelado": true
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:24.451Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 41,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:24.493Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 401,
+   "ms": 36,
+   "respuesta": {
+    "mensaje": "Correo o contraseña incorrectos."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:24.529Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 401,
+   "ms": 37,
+   "respuesta": {
+    "mensaje": "Correo o contraseña incorrectos."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:24.566Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 401,
+   "ms": 36,
+   "respuesta": {
+    "mensaje": "Correo o contraseña incorrectos."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:24.602Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 401,
+   "ms": 34,
+   "respuesta": {
+    "mensaje": "Correo o contraseña incorrectos."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:24.636Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 401,
+   "ms": 37,
+   "respuesta": {
+    "mensaje": "Correo o contraseña incorrectos."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:24.673Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 423,
+   "ms": 39,
+   "respuesta": {
+    "mensaje": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+   }
+  }
+ ]
+}

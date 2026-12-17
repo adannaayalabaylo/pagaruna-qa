@@ -1,0 +1,919 @@
+{
+  "caso": "TC-01",
+  "titulo": "Ingresar con datos correctos y rechazar los incorrectos sin revelar si el correo existe",
+  "historia": "HU-01",
+  "prioridad": "P3",
+  "riesgos": "R-14",
+  "ambiente": "http://localhost:8080/",
+  "inicio": "2026-12-16T00:30:35.270661200-05:00",
+  "duracion_ms": 240,
+  "resultado": "PASSED",
+  "sustituciones": [
+    "Contraseña: se usó la de la guía de Desarrollo, como permite CP-02. DS-02 usa esa misma contraseña con un espacio a cada lado."
+  ],
+  "filas": [
+    {
+      "fila": "F1",
+      "esperado": "Correo con espacios y mayúsculas, contraseña correcta: HTTP 200. Se crea una sesión con rol Cliente",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 35,
+      "comprobaciones": [
+        {
+          "comprobacion": "HTTP",
+          "esperado": "200",
+          "obtenido": "200",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Se creó una sesión",
+          "esperado": "sí",
+          "obtenido": "sí",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Rol",
+          "esperado": "CLIENTE",
+          "obtenido": "CLIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "La sesión funciona: HTTP de la cuenta",
+          "esperado": "200",
+          "obtenido": "200",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:30:35.270661200-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {}
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-12-16T00:30:35.272-05:00",
+              "congelado": false,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.274661900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.277689-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": " Adanna.Prueba@Example.com ",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Adanna Prueba"
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.303119600-05:00",
+          "quien": "adannaA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/api/v1/cuenta",
+            "cabeceras": {
+              "Authorization": "Bearer ***"
+            },
+            "cuerpo": null
+          },
+          "duracion_ms": 1,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "nombre": "Adanna Prueba",
+              "rol": "CLIENTE",
+              "saldo": 5000.00,
+              "comision": 1.50,
+              "limiteDiario": 3000.00,
+              "limiteUsado": 0.00,
+              "limiteDisponible": 3000.00
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F2",
+      "esperado": "Contraseña incorrecta: HTTP 401 y \"Correo o contraseña incorrectos.\"",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 31,
+      "comprobaciones": [
+        {
+          "comprobacion": "HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Correo o contraseña incorrectos.",
+          "obtenido": "Correo o contraseña incorrectos.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Se creó una sesión",
+          "esperado": "no",
+          "obtenido": "no",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:30:35.305051500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {}
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-12-16T00:30:35.306-05:00",
+              "congelado": false,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.308004600-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.311003900-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F3",
+      "esperado": "Correo que no existe: HTTP 401 y \"Correo o contraseña incorrectos.\"",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 31,
+      "comprobaciones": [
+        {
+          "comprobacion": "HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Correo o contraseña incorrectos.",
+          "obtenido": "Correo o contraseña incorrectos.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Se creó una sesión",
+          "esperado": "no",
+          "obtenido": "no",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Respuesta igual a la de F2",
+          "esperado": "401 {\"mensaje\":\"Correo o contraseña incorrectos.\"}",
+          "obtenido": "401 {\"mensaje\":\"Correo o contraseña incorrectos.\"}",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:30:35.336617200-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {}
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-12-16T00:30:35.337-05:00",
+              "congelado": false,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.339616900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.341617300-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F4",
+      "esperado": "Intento de inyección en el correo: HTTP 401 y \"Correo o contraseña incorrectos.\"",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 30,
+      "comprobaciones": [
+        {
+          "comprobacion": "HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Correo o contraseña incorrectos.",
+          "obtenido": "Correo o contraseña incorrectos.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Se creó una sesión",
+          "esperado": "no",
+          "obtenido": "no",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Respuesta igual a la de F2",
+          "esperado": "401 {\"mensaje\":\"Correo o contraseña incorrectos.\"}",
+          "obtenido": "401 {\"mensaje\":\"Correo o contraseña incorrectos.\"}",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:30:35.367163400-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {}
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-12-16T00:30:35.368-05:00",
+              "congelado": false,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.370123500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.372123900-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "' OR 1=1 --",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F5",
+      "esperado": "Correo vacío: HTTP 400 y \"Ingresa tu correo y tu contraseña.\"",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 8,
+      "comprobaciones": [
+        {
+          "comprobacion": "HTTP",
+          "esperado": "400",
+          "obtenido": "400",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Ingresa tu correo y tu contraseña.",
+          "obtenido": "Ingresa tu correo y tu contraseña.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Se creó una sesión",
+          "esperado": "no",
+          "obtenido": "no",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:30:35.397125300-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {}
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-12-16T00:30:35.398-05:00",
+              "congelado": false,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.400125400-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.403125600-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 1,
+          "respuesta": {
+            "http": 400,
+            "cuerpo": {
+              "mensaje": "Ingresa tu correo y tu contraseña."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F6",
+      "esperado": "Contraseña vacía: HTTP 400 y \"Ingresa tu correo y tu contraseña.\"",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 7,
+      "comprobaciones": [
+        {
+          "comprobacion": "HTTP",
+          "esperado": "400",
+          "obtenido": "400",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Ingresa tu correo y tu contraseña.",
+          "obtenido": "Ingresa tu correo y tu contraseña.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Se creó una sesión",
+          "esperado": "no",
+          "obtenido": "no",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:30:35.405142100-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {}
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-12-16T00:30:35.406-05:00",
+              "congelado": false,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.408158400-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.411126-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": ""
+            }
+          },
+          "duracion_ms": 1,
+          "respuesta": {
+            "http": 400,
+            "cuerpo": {
+              "mensaje": "Ingresa tu correo y tu contraseña."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F7",
+      "esperado": "Supervisor con contraseña correcta: HTTP 200. Se crea una sesión con rol Supervisor",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 31,
+      "comprobaciones": [
+        {
+          "comprobacion": "HTTP",
+          "esperado": "200",
+          "obtenido": "200",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Se creó una sesión",
+          "esperado": "sí",
+          "obtenido": "sí",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Rol",
+          "esperado": "SUPERVISOR",
+          "obtenido": "SUPERVISOR",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:30:35.412126500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {}
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-12-16T00:30:35.413-05:00",
+              "congelado": false,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.415127500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.418132600-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "supervisor.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "SUPERVISOR",
+              "nombre": "Supervisor Prueba"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "DS-02",
+      "esperado": "Contraseña correcta con un espacio a cada lado: HTTP 401 y \"Correo o contraseña incorrectos.\"",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 33,
+      "comprobaciones": [
+        {
+          "comprobacion": "HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Correo o contraseña incorrectos.",
+          "obtenido": "Correo o contraseña incorrectos.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Se creó una sesión",
+          "esperado": "no",
+          "obtenido": "no",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:30:35.443145800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {}
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-12-16T00:30:35.444-05:00",
+              "congelado": false,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.446631500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.449636600-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 26,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "DS-12",
+      "esperado": "Contraseña con un emoji: HTTP 401 y \"Correo o contraseña incorrectos.\"",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 34,
+      "comprobaciones": [
+        {
+          "comprobacion": "HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Correo o contraseña incorrectos.",
+          "obtenido": "Correo o contraseña incorrectos.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Se creó una sesión",
+          "esperado": "no",
+          "obtenido": "no",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:30:35.476641500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {}
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-12-16T00:30:35.477-05:00",
+              "congelado": false,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.479638-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:30:35.482639400-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 27,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "titulo": "Datos sintéticos difíciles: PagaRuna",
+  "sistema": "Canal web de pago de recibos",
+  "estado": "No ejecutado. Los resultados son los esperados.",
+  "como_usarlo": [
+    "Todos los datos son inventados. No hay datos reales de personas.",
+    "caso: caso de casos_prueba.md que usa el dato. Las precondiciones y los pasos son los de ese caso.",
+    "fila: la fila del caso que ya contiene el dato. Si dice 'adicional', el dato se prueba en el mismo caso después de sus filas, con los datos restaurados.",
+    "Un caso es PASSED solo si pasan todas sus filas y todos sus datos adicionales.",
+    "valor: texto exacto entre comillas, con sus espacios. null significa que el campo no se envía; \"\" significa que se envía vacío.",
+    "Los montos están como texto para no perder decimales. Al enviarlos se escriben tal cual en el cuerpo de la petición, sin redondear.",
+    "En las direcciones web, los espacios y los emojis se codifican antes de enviar.",
+    "supuestos: reglas por validar. D-XX y S-XX son de historias_refinadas.md; CP-XX son de casos_prueba.md."
+  ],
+  "datos": [
+    {"id": "DS-01", "tipo": "espacios al inicio y al final", "campo": "correo", "valor": " Adanna.Prueba@Example.com ", "caso": "TC-01", "fila": "F1", "resultado_esperado": "Con la contraseña Correcta-01: HTTP 200 y sesión con rol Cliente", "supuestos": ["S-32", "CP-02"]},
+    {"id": "DS-02", "tipo": "espacios al inicio y al final", "campo": "contraseña", "valor": " Correcta-01 ", "caso": "TC-01", "fila": "adicional", "resultado_esperado": "Con el correo adanna.prueba@example.com: HTTP 401 y \"Correo o contraseña incorrectos.\" Los espacios solo se quitan del correo, no de la contraseña", "supuestos": ["S-32", "S-33", "CP-02"]},
+    {"id": "DS-03", "tipo": "espacios al inicio y al final", "campo": "código de cliente (LUZ)", "valor": " 45678901 ", "caso": "TC-04", "fila": "F11", "resultado_esperado": "HTTP 200. La entidad recibe 45678901", "supuestos": ["S-32"]},
+    {"id": "DS-04", "tipo": "espacio en el medio", "campo": "código de cliente (LUZ)", "valor": "4567 8901", "caso": "TC-04", "fila": "adicional", "resultado_esperado": "HTTP 400 y \"El código debe tener 8 dígitos.\" La entidad recibe 0 llamadas", "supuestos": ["S-32", "S-33"]},
+    {"id": "DS-05", "tipo": "espacios al final", "campo": "motivo de anulación", "valor": "Duplicado ", "caso": "TC-22", "fila": "F5", "resultado_esperado": "HTTP 400 y \"El motivo debe tener entre 10 y 200 caracteres.\" Sin el espacio quedan 9", "supuestos": ["S-32", "S-33", "S-37"]},
+    {"id": "DS-06", "tipo": "solo espacios", "campo": "motivo de anulación", "valor": "          ", "caso": "TC-22", "fila": "adicional", "resultado_esperado": "HTTP 400 y \"El motivo debe tener entre 10 y 200 caracteres.\" Son 10 espacios y quedan 0 caracteres", "supuestos": ["S-32", "S-33", "S-37"]},
+    {"id": "DS-07", "tipo": "espacios al inicio y al final", "campo": "motivo de anulación", "valor": "  Cobrodoble  ", "caso": "TC-22", "fila": "adicional", "resultado_esperado": "HTTP 200 y \"Pago anulado. Se devolvieron S/ 301.50 al cliente.\" Sin los espacios quedan 10 caracteres", "supuestos": ["S-32", "S-33"]},
+
+    {"id": "DS-08", "tipo": "tildes y eñes", "campo": "nombre del titular (EDU 00123456)", "valor": "Rosa María Ñahui", "caso": "TC-05", "fila": "F2", "resultado_esperado": "HTTP 200. Aparece \"Rosa Ñ.\" y no aparece \"Ñahui\"", "supuestos": ["S-26", "CP-03"]},
+    {"id": "DS-09", "tipo": "tildes y eñes", "campo": "motivo de anulación", "valor": "Devolución por año equivocado", "caso": "TC-22", "fila": "adicional", "resultado_esperado": "HTTP 200 y \"Pago anulado. Se devolvieron S/ 301.50 al cliente.\" El registro guarda el motivo con su tilde y su eñe", "supuestos": ["S-33"]},
+    {"id": "DS-10", "tipo": "tildes y eñes en el límite", "campo": "motivo de anulación", "valor": "Daño señal", "caso": "TC-22", "fila": "adicional", "resultado_esperado": "HTTP 200 y \"Pago anulado. Se devolvieron S/ 301.50 al cliente.\" Son 10 caracteres", "supuestos": ["S-33", "CP-05"]},
+    {"id": "DS-11", "tipo": "tildes y eñes en el límite", "campo": "motivo de anulación", "valor": "Año doble", "caso": "TC-22", "fila": "adicional", "resultado_esperado": "HTTP 400 y \"El motivo debe tener entre 10 y 200 caracteres.\" Son 9 caracteres, aunque ocupan 10 bytes", "supuestos": ["S-33", "S-37", "CP-05"]},
+
+    {"id": "DS-12", "tipo": "emojis", "campo": "contraseña", "valor": "Incorrecta-😀", "caso": "TC-01", "fila": "adicional", "resultado_esperado": "Con el correo adanna.prueba@example.com: HTTP 401 y \"Correo o contraseña incorrectos.\"", "supuestos": ["S-33"]},
+    {"id": "DS-13", "tipo": "emojis", "campo": "código de cliente (LUZ)", "valor": "4567890😀", "caso": "TC-04", "fila": "adicional", "resultado_esperado": "HTTP 400 y \"El código debe tener 8 dígitos.\" La entidad recibe 0 llamadas", "supuestos": ["S-33"]},
+    {"id": "DS-14", "tipo": "emojis", "campo": "motivo de anulación", "valor": "Pago doble 😀", "caso": "TC-22", "fila": "adicional", "resultado_esperado": "HTTP 200 y \"Pago anulado. Se devolvieron S/ 301.50 al cliente.\" El registro guarda el emoji sin cambiarlo", "supuestos": ["S-33"]},
+    {"id": "DS-15", "tipo": "emojis en el límite", "campo": "motivo de anulación", "valor": "Cobrodob😀", "caso": "TC-22", "fila": "adicional", "resultado_esperado": "HTTP 400 y \"El motivo debe tener entre 10 y 200 caracteres.\" Son 9 caracteres: 8 letras y 1 emoji", "supuestos": ["S-33", "S-37", "CP-05"]},
+
+    {"id": "DS-16", "tipo": "caracteres especiales", "campo": "correo", "valor": "' OR 1=1 --", "caso": "TC-01", "fila": "F4", "resultado_esperado": "Con la contraseña Incorrecta-01: HTTP 401 y \"Correo o contraseña incorrectos.\"", "supuestos": ["S-33"]},
+    {"id": "DS-17", "tipo": "caracteres especiales", "campo": "motivo de anulación", "valor": "Cobro #2 & 100% \"doble\" <web>", "caso": "TC-22", "fila": "adicional", "resultado_esperado": "HTTP 200 y \"Pago anulado. Se devolvieron S/ 301.50 al cliente.\" El registro guarda el motivo igual, como texto", "supuestos": ["S-33"]},
+
+    {"id": "DS-18", "tipo": "letras mezcladas con números", "campo": "código de cliente (LUZ)", "valor": "4567890A", "caso": "TC-04", "fila": "F9", "resultado_esperado": "HTTP 400 y \"El código debe tener 8 dígitos.\" La entidad recibe 0 llamadas", "supuestos": ["S-33"]},
+    {"id": "DS-19", "tipo": "letras mezcladas con números", "campo": "código de verificación", "valor": "00451A", "caso": "TC-09", "fila": "adicional", "resultado_esperado": "En un pago de S/ 900.00, a los 10 segundos: HTTP 400 y \"Datos inválidos. Revisa e inténtalo de nuevo.\" El pago sigue EN_PROCESO con 0 intentos usados", "supuestos": ["S-07", "S-33"]},
+    {"id": "DS-20", "tipo": "letras mezcladas con números", "campo": "monto enviado", "valor": "48O.00", "caso": "TC-16", "fila": "adicional", "resultado_esperado": "Con LUZ-0006 y la letra O en lugar del cero: HTTP 400 y \"Datos inválidos. Revisa e inténtalo de nuevo.\"", "supuestos": ["S-33"]},
+
+    {"id": "DS-21", "tipo": "campo vacío", "campo": "correo", "valor": "", "caso": "TC-01", "fila": "F5", "resultado_esperado": "Con la contraseña Incorrecta-01: HTTP 400 y \"Ingresa tu correo y tu contraseña.\"", "supuestos": ["S-33"]},
+    {"id": "DS-22", "tipo": "campo vacío", "campo": "contraseña", "valor": "", "caso": "TC-01", "fila": "F6", "resultado_esperado": "Con el correo adanna.prueba@example.com: HTTP 400 y \"Ingresa tu correo y tu contraseña.\"", "supuestos": ["S-33"]},
+    {"id": "DS-23", "tipo": "campo vacío", "campo": "código de cliente (LUZ)", "valor": "", "caso": "TC-04", "fila": "F10", "resultado_esperado": "HTTP 400 y \"El código debe tener 8 dígitos.\" La entidad recibe 0 llamadas", "supuestos": ["S-33"]},
+    {"id": "DS-24", "tipo": "campo vacío", "campo": "motivo de anulación", "valor": "", "caso": "TC-22", "fila": "adicional", "resultado_esperado": "HTTP 400 y \"El motivo debe tener entre 10 y 200 caracteres.\"", "supuestos": ["S-33", "S-37"]},
+    {"id": "DS-25", "tipo": "campo ausente", "campo": "Idempotency-Key", "valor": null, "caso": "TC-16", "fila": "F6", "resultado_esperado": "HTTP 400 y \"Datos inválidos. Revisa e inténtalo de nuevo.\"", "supuestos": ["S-33"]},
+    {"id": "DS-26", "tipo": "campo ausente", "campo": "monto enviado", "valor": null, "caso": "TC-16", "fila": "adicional", "resultado_esperado": "Con LUZ-0006: HTTP 400 y \"Datos inválidos. Revisa e inténtalo de nuevo.\"", "supuestos": ["S-33"]},
+
+    {"id": "DS-27", "tipo": "monto negativo", "campo": "monto del recibo", "valor": "-5.00", "caso": "TC-08", "fila": "adicional", "resultado_esperado": "Sin botón \"Pagar\" y con el texto \"Págalo en la entidad\". Envío directo por -5.00: HTTP 422 y \"Págalo en la entidad\". Saldo de S/ 5,000.00", "supuestos": ["D-06", "S-03", "CP-06"]},
+    {"id": "DS-28", "tipo": "monto negativo", "campo": "monto enviado", "valor": "-480.00", "caso": "TC-16", "fila": "adicional", "resultado_esperado": "Con LUZ-0006 de S/ 480.00: HTTP 422 y \"El monto del recibo cambió. Consulta la deuda otra vez.\" El saldo no sube: sigue en S/ 5,000.00", "supuestos": ["S-10", "S-33", "S-37", "S-38", "CP-06"]},
+
+    {"id": "DS-29", "tipo": "monto con muchos decimales", "campo": "monto enviado", "valor": "480.001", "caso": "TC-16", "fila": "adicional", "resultado_esperado": "Con LUZ-0006 de S/ 480.00: HTTP 400 y \"Datos inválidos. Revisa e inténtalo de nuevo.\" No se redondea a 480.00", "supuestos": ["S-33", "CP-06"]},
+    {"id": "DS-30", "tipo": "monto con muchos decimales", "campo": "monto enviado", "valor": "479.999999999", "caso": "TC-16", "fila": "adicional", "resultado_esperado": "Con LUZ-0006 de S/ 480.00: HTTP 400 y \"Datos inválidos. Revisa e inténtalo de nuevo.\" No se redondea a 480.00", "supuestos": ["S-33", "CP-06"]}
+  ]
+}

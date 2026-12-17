@@ -1,0 +1,3812 @@
+{
+  "caso": "TC-11",
+  "titulo": "Exigir que se pague primero el recibo más antiguo, con sus excepciones",
+  "historia": "HU-03",
+  "prioridad": "P2",
+  "riesgos": "R-10",
+  "ambiente": "http://localhost:8080/",
+  "inicio": "2026-12-16T00:28:40.947022300-05:00",
+  "duracion_ms": 11790,
+  "resultado": "PASSED",
+  "sustituciones": [
+    "Recibos A (LUZ-0001) y B (LUZ-0002) del código 45678901: se usaron LUZ-9101 y LUZ-9102, creados en el código 45678931 con el monto, el periodo y el vencimiento de cada fila. En la web, 45678901 tiene un tercer recibo y no se puede cambiar el vencimiento."
+  ],
+  "filas": [
+    {
+      "fila": "F1",
+      "esperado": "A pendiente y más antiguo: HTTP 422 y \"Primero paga el recibo de 2026-03.\" B sigue PENDIENTE y el saldo es S/ 5,000.00",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 94,
+      "comprobaciones": [
+        {
+          "comprobacion": "Estado de A antes",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "422",
+          "obtenido": "422",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Primero paga el recibo de 2026-03.",
+          "obtenido": "Primero paga el recibo de 2026-03.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Recibo B",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo de Adanna",
+          "esperado": "5000.00",
+          "obtenido": "5000.00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado de A después",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto de A después",
+          "esperado": "90.00",
+          "obtenido": "90.00",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:28:40.947022300-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 5,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:40.953022300-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:40.956023-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-04-15",
+              "monto": 90.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-04-15",
+              "monto": 90.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 90.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:40.960021300-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 80.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:40.963022600-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Adanna Prueba"
+            }
+          },
+          "descripcion": "Ingreso de adanna con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:40.989029400-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "luis.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Luis Prueba"
+            }
+          },
+          "descripcion": "Ingreso de luis con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:41.014552800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/entidades/LUZ",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1
+              }
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "codigo": "LUZ",
+              "nombre": "Luz Andina",
+              "consulta": {
+                "respuesta": "NORMAL",
+                "demoraSegundos": 0.200,
+                "llamadas": 0
+              },
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              },
+              "anulacion": {
+                "respuesta": "ACEPTA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:41.017550800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-04-15",
+                  "monto": 90.00,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 90.00,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:41.021552600-05:00",
+          "quien": "adanna",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/pagos",
+            "cabeceras": {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer ***",
+              "Idempotency-Key": "f35e118e-139f-4114-8df7-15d1cb7cfa58"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "numeroRecibo": "LUZ-9102",
+              "monto": 80.00
+            }
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 422,
+            "cuerpo": {
+              "mensaje": "Primero paga el recibo de 2026-03."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:41.026552800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9102",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9102",
+                  "periodo": "2026-04",
+                  "vencimiento": "2026-05-15",
+                  "monto": 80.00,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 80.00,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:41.030554500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 5,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T15:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": []
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        },
+        {
+          "hora": "2026-12-16T00:28:41.035556100-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-04-15",
+                  "monto": 90.00,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 90.00,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F2",
+      "esperado": "A en proceso por un pago de Luis: HTTP 422 y \"El recibo de 2026-03 está en proceso. Espera a que se resuelva.\" B sigue PENDIENTE y el saldo es S/ 5,000.00",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 5187,
+      "comprobaciones": [
+        {
+          "comprobacion": "Pago de A por Luis: HTTP",
+          "esperado": "202",
+          "obtenido": "202",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado de A antes",
+          "esperado": "EN_PROCESO",
+          "obtenido": "EN_PROCESO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "422",
+          "obtenido": "422",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "El recibo de 2026-03 está en proceso. Espera a que se resuelva.",
+          "obtenido": "El recibo de 2026-03 está en proceso. Espera a que se resuelva.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Recibo B",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo de Adanna",
+          "esperado": "5000.00",
+          "obtenido": "5000.00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado de A después",
+          "esperado": "EN_PROCESO",
+          "obtenido": "EN_PROCESO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto de A después",
+          "esperado": "90.00",
+          "obtenido": "90.00",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:28:41.041556-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:41.046553700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:41.050553700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-04-15",
+              "monto": 90.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 5,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-04-15",
+              "monto": 90.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 90.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:41.055580900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 80.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:41.060552400-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 29,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Adanna Prueba"
+            }
+          },
+          "descripcion": "Ingreso de adanna con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:41.090568-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "luis.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 28,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Luis Prueba"
+            }
+          },
+          "descripcion": "Ingreso de luis con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:41.119082900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/entidades/LUZ",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "pago": {
+                "respuesta": "SIN_RESPUESTA",
+                "demoraSegundos": 1
+              }
+            }
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "codigo": "LUZ",
+              "nombre": "Luz Andina",
+              "consulta": {
+                "respuesta": "NORMAL",
+                "demoraSegundos": 0.200,
+                "llamadas": 0
+              },
+              "pago": {
+                "respuesta": "SIN_RESPUESTA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              },
+              "anulacion": {
+                "respuesta": "ACEPTA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:41.123087100-05:00",
+          "quien": "luis",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/pagos",
+            "cabeceras": {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer ***",
+              "Idempotency-Key": "a6309a36-5b64-41cc-8e4a-0a216debacd0"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "numeroRecibo": "LUZ-9101",
+              "monto": 90.00
+            }
+          },
+          "duracion_ms": 5080,
+          "respuesta": {
+            "http": 202,
+            "cuerpo": {
+              "mensaje": "Estamos confirmando tu pago con la entidad. Tendrás el resultado en un máximo de 10 minutos.",
+              "pago": {
+                "id": "f64c22d0-a9c2-4557-8947-55464aa2be2b",
+                "numeroOperacion": "0000000001",
+                "entidad": "LUZ",
+                "entidadNombre": "Luz Andina",
+                "numeroRecibo": "LUZ-9101",
+                "periodo": "2026-03",
+                "monto": 90.00,
+                "comision": 1.50,
+                "total": 91.50,
+                "estado": "PENDIENTE_CONFIRMACION",
+                "esperaCodigo": false,
+                "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+                "fechaConfirmacion": null,
+                "fechaAnulacion": null,
+                "tieneConstancia": false
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:46.203726-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/entidades/LUZ",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1
+              }
+            }
+          },
+          "duracion_ms": 5,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "codigo": "LUZ",
+              "nombre": "Luz Andina",
+              "consulta": {
+                "respuesta": "NORMAL",
+                "demoraSegundos": 0.200,
+                "llamadas": 0
+              },
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1.000,
+                "llamadas": 1
+              },
+              "anulacion": {
+                "respuesta": "ACEPTA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:46.210136500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-04-15",
+                  "monto": 90.00,
+                  "estado": "EN_PROCESO",
+                  "montoEnEntidad": 90.00,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:46.215125500-05:00",
+          "quien": "adanna",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/pagos",
+            "cabeceras": {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer ***",
+              "Idempotency-Key": "05b97a5d-df82-466e-8a09-bdfd51c6e083"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "numeroRecibo": "LUZ-9102",
+              "monto": 80.00
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 422,
+            "cuerpo": {
+              "mensaje": "El recibo de 2026-03 está en proceso. Espera a que se resuelva."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:46.218132900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9102",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9102",
+                  "periodo": "2026-04",
+                  "vencimiento": "2026-05-15",
+                  "monto": 80.00,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 80.00,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:46.222115400-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T15:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 1
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 4908.50,
+                  "limiteUsadoPorDia": {
+                    "2026-03-31": 90.00
+                  },
+                  "pagos": 1
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": []
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        },
+        {
+          "hora": "2026-12-16T00:28:46.225130600-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-04-15",
+                  "monto": 90.00,
+                  "estado": "EN_PROCESO",
+                  "montoEnEntidad": 90.00,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F3",
+      "esperado": "A pagado por Luis: HTTP 201. B PAGADO y saldo de S/ 4,918.50",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 2118,
+      "comprobaciones": [
+        {
+          "comprobacion": "Pago de A por Luis: HTTP",
+          "esperado": "201",
+          "obtenido": "201",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado de A antes",
+          "esperado": "PAGADO",
+          "obtenido": "PAGADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "201",
+          "obtenido": "201",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Recibo B",
+          "esperado": "PAGADO",
+          "obtenido": "PAGADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo de Adanna",
+          "esperado": "4918.50",
+          "obtenido": "4918.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado de A después",
+          "esperado": "PAGADO",
+          "obtenido": "PAGADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto de A después",
+          "esperado": "90.00",
+          "obtenido": "90.00",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:28:46.228136500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:46.230131700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:46.233147-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-04-15",
+              "monto": 90.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-04-15",
+              "monto": 90.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 90.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:46.236131500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 80.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:46.238156400-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 26,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Adanna Prueba"
+            }
+          },
+          "descripcion": "Ingreso de adanna con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:46.264699-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "luis.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Luis Prueba"
+            }
+          },
+          "descripcion": "Ingreso de luis con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:46.291724400-05:00",
+          "quien": "luis",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/pagos",
+            "cabeceras": {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer ***",
+              "Idempotency-Key": "5cc475c1-8b96-4409-8f36-44d5074a725b"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "numeroRecibo": "LUZ-9101",
+              "monto": 90.00
+            }
+          },
+          "duracion_ms": 1015,
+          "respuesta": {
+            "http": 201,
+            "cuerpo": {
+              "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+              "pago": {
+                "id": "92d449ed-b97c-41c0-b9ea-968b62b0961d",
+                "numeroOperacion": "0000000001",
+                "entidad": "LUZ",
+                "entidadNombre": "Luz Andina",
+                "numeroRecibo": "LUZ-9101",
+                "periodo": "2026-03",
+                "monto": 90.00,
+                "comision": 1.50,
+                "total": 91.50,
+                "estado": "CONFIRMADO",
+                "esperaCodigo": false,
+                "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+                "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+                "fechaAnulacion": null,
+                "tieneConstancia": true
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:47.306903900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/entidades/LUZ",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1
+              }
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "codigo": "LUZ",
+              "nombre": "Luz Andina",
+              "consulta": {
+                "respuesta": "NORMAL",
+                "demoraSegundos": 0.200,
+                "llamadas": 0
+              },
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1.000,
+                "llamadas": 1
+              },
+              "anulacion": {
+                "respuesta": "ACEPTA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:47.311096500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-04-15",
+                  "monto": 90.00,
+                  "estado": "PAGADO",
+                  "montoEnEntidad": 90.00,
+                  "pagadoEnEntidad": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:47.315094300-05:00",
+          "quien": "adanna",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/pagos",
+            "cabeceras": {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer ***",
+              "Idempotency-Key": "8388387e-b098-4a56-9135-d7699261ccdd"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "numeroRecibo": "LUZ-9102",
+              "monto": 80.00
+            }
+          },
+          "duracion_ms": 1019,
+          "respuesta": {
+            "http": 201,
+            "cuerpo": {
+              "mensaje": "Pago confirmado. Número de operación: 0000000002.",
+              "pago": {
+                "id": "314fc053-6714-434c-8fbe-19f7dcdfe8a3",
+                "numeroOperacion": "0000000002",
+                "entidad": "LUZ",
+                "entidadNombre": "Luz Andina",
+                "numeroRecibo": "LUZ-9102",
+                "periodo": "2026-04",
+                "monto": 80.00,
+                "comision": 1.50,
+                "total": 81.50,
+                "estado": "CONFIRMADO",
+                "esperaCodigo": false,
+                "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+                "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+                "fechaAnulacion": null,
+                "tieneConstancia": true
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:48.334076300-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9102",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9102",
+                  "periodo": "2026-04",
+                  "vencimiento": "2026-05-15",
+                  "monto": 80.00,
+                  "estado": "PAGADO",
+                  "montoEnEntidad": 80.00,
+                  "pagadoEnEntidad": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:48.338073700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T15:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 2
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 4918.50,
+                  "limiteUsadoPorDia": {
+                    "2026-03-31": 80.00
+                  },
+                  "pagos": 1
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 4908.50,
+                  "limiteUsadoPorDia": {
+                    "2026-03-31": 90.00
+                  },
+                  "pagos": 1
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": []
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        },
+        {
+          "hora": "2026-12-16T00:28:48.342076200-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-04-15",
+                  "monto": 90.00,
+                  "estado": "PAGADO",
+                  "montoEnEntidad": 90.00,
+                  "pagadoEnEntidad": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F4",
+      "esperado": "A de S/ 1,500.01: HTTP 201. B PAGADO y saldo de S/ 4,918.50",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 1105,
+      "comprobaciones": [
+        {
+          "comprobacion": "Estado de A antes",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "201",
+          "obtenido": "201",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Recibo B",
+          "esperado": "PAGADO",
+          "obtenido": "PAGADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo de Adanna",
+          "esperado": "4918.50",
+          "obtenido": "4918.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado de A después",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto de A después",
+          "esperado": "1500.01",
+          "obtenido": "1500.01",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:28:48.346075100-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:48.350074900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:48.354076200-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-04-15",
+              "monto": 1500.01,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-04-15",
+              "monto": 1500.01,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 1500.01,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:48.358074400-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 80.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:48.361075200-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 28,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Adanna Prueba"
+            }
+          },
+          "descripcion": "Ingreso de adanna con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:48.390079800-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "luis.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 26,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Luis Prueba"
+            }
+          },
+          "descripcion": "Ingreso de luis con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:48.416597100-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/entidades/LUZ",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1
+              }
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "codigo": "LUZ",
+              "nombre": "Luz Andina",
+              "consulta": {
+                "respuesta": "NORMAL",
+                "demoraSegundos": 0.200,
+                "llamadas": 0
+              },
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              },
+              "anulacion": {
+                "respuesta": "ACEPTA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:48.420598800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-04-15",
+                  "monto": 1500.01,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 1500.01,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:48.424599300-05:00",
+          "quien": "adanna",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/pagos",
+            "cabeceras": {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer ***",
+              "Idempotency-Key": "ef4eafd4-a203-42d7-899c-fa1ba27fafc7"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "numeroRecibo": "LUZ-9102",
+              "monto": 80.00
+            }
+          },
+          "duracion_ms": 1015,
+          "respuesta": {
+            "http": 201,
+            "cuerpo": {
+              "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+              "pago": {
+                "id": "99645193-8d9b-4671-b870-2b540378201a",
+                "numeroOperacion": "0000000001",
+                "entidad": "LUZ",
+                "entidadNombre": "Luz Andina",
+                "numeroRecibo": "LUZ-9102",
+                "periodo": "2026-04",
+                "monto": 80.00,
+                "comision": 1.50,
+                "total": 81.50,
+                "estado": "CONFIRMADO",
+                "esperaCodigo": false,
+                "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+                "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+                "fechaAnulacion": null,
+                "tieneConstancia": true
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:49.440287700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9102",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 5,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9102",
+                  "periodo": "2026-04",
+                  "vencimiento": "2026-05-15",
+                  "monto": 80.00,
+                  "estado": "PAGADO",
+                  "montoEnEntidad": 80.00,
+                  "pagadoEnEntidad": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:49.446284200-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T15:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 1
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 4918.50,
+                  "limiteUsadoPorDia": {
+                    "2026-03-31": 80.00
+                  },
+                  "pagos": 1
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": []
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        },
+        {
+          "hora": "2026-12-16T00:28:49.449994700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-04-15",
+                  "monto": 1500.01,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 1500.01,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F5",
+      "esperado": "A de S/ 0.99: HTTP 201. B PAGADO y saldo de S/ 4,918.50",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 1099,
+      "comprobaciones": [
+        {
+          "comprobacion": "Estado de A antes",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "201",
+          "obtenido": "201",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Recibo B",
+          "esperado": "PAGADO",
+          "obtenido": "PAGADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo de Adanna",
+          "esperado": "4918.50",
+          "obtenido": "4918.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado de A después",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto de A después",
+          "esperado": "0.99",
+          "obtenido": "0.99",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:28:49.451994500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:49.455993600-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:49.457996800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-04-15",
+              "monto": 0.99,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-04-15",
+              "monto": 0.99,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 0.99,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:49.460993200-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 80.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:49.464040200-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Adanna Prueba"
+            }
+          },
+          "descripcion": "Ingreso de adanna con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:49.489001100-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "luis.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Luis Prueba"
+            }
+          },
+          "descripcion": "Ingreso de luis con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:49.514801100-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/entidades/LUZ",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1
+              }
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "codigo": "LUZ",
+              "nombre": "Luz Andina",
+              "consulta": {
+                "respuesta": "NORMAL",
+                "demoraSegundos": 0.200,
+                "llamadas": 0
+              },
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              },
+              "anulacion": {
+                "respuesta": "ACEPTA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:49.517800400-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-04-15",
+                  "monto": 0.99,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 0.99,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:49.519801800-05:00",
+          "quien": "adanna",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/pagos",
+            "cabeceras": {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer ***",
+              "Idempotency-Key": "0143d8bb-ad96-4ae0-b858-29d33e1cf9d7"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "numeroRecibo": "LUZ-9102",
+              "monto": 80.00
+            }
+          },
+          "duracion_ms": 1019,
+          "respuesta": {
+            "http": 201,
+            "cuerpo": {
+              "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+              "pago": {
+                "id": "9c6d93c2-6fdf-42d9-9756-9d4cf363ad62",
+                "numeroOperacion": "0000000001",
+                "entidad": "LUZ",
+                "entidadNombre": "Luz Andina",
+                "numeroRecibo": "LUZ-9102",
+                "periodo": "2026-04",
+                "monto": 80.00,
+                "comision": 1.50,
+                "total": 81.50,
+                "estado": "CONFIRMADO",
+                "esperaCodigo": false,
+                "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+                "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+                "fechaAnulacion": null,
+                "tieneConstancia": true
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:50.540514500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9102",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9102",
+                  "periodo": "2026-04",
+                  "vencimiento": "2026-05-15",
+                  "monto": 80.00,
+                  "estado": "PAGADO",
+                  "montoEnEntidad": 80.00,
+                  "pagadoEnEntidad": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:50.544511200-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T15:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 1
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 4918.50,
+                  "limiteUsadoPorDia": {
+                    "2026-03-31": 80.00
+                  },
+                  "pagos": 1
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": []
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        },
+        {
+          "hora": "2026-12-16T00:28:50.547510500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-04-15",
+                  "monto": 0.99,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 0.99,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F6",
+      "esperado": "A vence el mismo día que B: HTTP 201. B PAGADO y saldo de S/ 4,918.50",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 1097,
+      "comprobaciones": [
+        {
+          "comprobacion": "Estado de A antes",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "201",
+          "obtenido": "201",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Recibo B",
+          "esperado": "PAGADO",
+          "obtenido": "PAGADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo de Adanna",
+          "esperado": "4918.50",
+          "obtenido": "4918.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado de A después",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto de A después",
+          "esperado": "90.00",
+          "obtenido": "90.00",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:28:50.551512300-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:50.554512800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:50.557538500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-05-15",
+              "monto": 90.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-03",
+              "vencimiento": "2026-05-15",
+              "monto": 90.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 90.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:50.560510900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 80.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:50.562512500-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 29,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Adanna Prueba"
+            }
+          },
+          "descripcion": "Ingreso de adanna con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:50.592512500-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "luis.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Luis Prueba"
+            }
+          },
+          "descripcion": "Ingreso de luis con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:50.617487500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/entidades/LUZ",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1
+              }
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "codigo": "LUZ",
+              "nombre": "Luz Andina",
+              "consulta": {
+                "respuesta": "NORMAL",
+                "demoraSegundos": 0.200,
+                "llamadas": 0
+              },
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              },
+              "anulacion": {
+                "respuesta": "ACEPTA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:50.620497100-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-05-15",
+                  "monto": 90.00,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 90.00,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:50.623497400-05:00",
+          "quien": "adanna",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/pagos",
+            "cabeceras": {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer ***",
+              "Idempotency-Key": "e5e066ab-e154-4aa8-a5e9-7ec460500232"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "numeroRecibo": "LUZ-9102",
+              "monto": 80.00
+            }
+          },
+          "duracion_ms": 1014,
+          "respuesta": {
+            "http": 201,
+            "cuerpo": {
+              "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+              "pago": {
+                "id": "88467c5a-9615-430e-acfe-4fd6fd47099e",
+                "numeroOperacion": "0000000001",
+                "entidad": "LUZ",
+                "entidadNombre": "Luz Andina",
+                "numeroRecibo": "LUZ-9102",
+                "periodo": "2026-04",
+                "monto": 80.00,
+                "comision": 1.50,
+                "total": 81.50,
+                "estado": "CONFIRMADO",
+                "esperaCodigo": false,
+                "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+                "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+                "fechaAnulacion": null,
+                "tieneConstancia": true
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:51.638437100-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9102",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9102",
+                  "periodo": "2026-04",
+                  "vencimiento": "2026-05-15",
+                  "monto": 80.00,
+                  "estado": "PAGADO",
+                  "montoEnEntidad": 80.00,
+                  "pagadoEnEntidad": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:51.641392900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T15:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 1
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 4918.50,
+                  "limiteUsadoPorDia": {
+                    "2026-03-31": 80.00
+                  },
+                  "pagos": 1
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": []
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        },
+        {
+          "hora": "2026-12-16T00:28:51.644391700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-03",
+                  "vencimiento": "2026-05-15",
+                  "monto": 90.00,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 90.00,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fila": "F7",
+      "esperado": "A es más nuevo que B: HTTP 201. B PAGADO y saldo de S/ 4,918.50",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 1090,
+      "comprobaciones": [
+        {
+          "comprobacion": "Estado de A antes",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "201",
+          "obtenido": "201",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Recibo B",
+          "esperado": "PAGADO",
+          "obtenido": "PAGADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo de Adanna",
+          "esperado": "4918.50",
+          "obtenido": "4918.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado de A después",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto de A después",
+          "esperado": "90.00",
+          "obtenido": "90.00",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:28:51.647392-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T15:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:51.651392400-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:51.654392-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-05",
+              "vencimiento": "2026-06-15",
+              "monto": 90.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9101",
+              "periodo": "2026-05",
+              "vencimiento": "2026-06-15",
+              "monto": 90.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 90.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:51.656391700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/recibos",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "titularNombre": "Rosa",
+              "titularApellido": "Muestra"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "entidad": "LUZ",
+              "cliente": "45678931",
+              "numero": "LUZ-9102",
+              "periodo": "2026-04",
+              "vencimiento": "2026-05-15",
+              "monto": 80.00,
+              "estado": "PENDIENTE",
+              "montoEnEntidad": 80.00,
+              "pagadoEnEntidad": false
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:51.659392900-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Adanna Prueba"
+            }
+          },
+          "descripcion": "Ingreso de adanna con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:51.684395500-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "luis.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Luis Prueba"
+            }
+          },
+          "descripcion": "Ingreso de luis con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:28:51.709401-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "PUT",
+            "ruta": "/qa/entidades/LUZ",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1
+              }
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "codigo": "LUZ",
+              "nombre": "Luz Andina",
+              "consulta": {
+                "respuesta": "NORMAL",
+                "demoraSegundos": 0.200,
+                "llamadas": 0
+              },
+              "pago": {
+                "respuesta": "CONFIRMA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              },
+              "anulacion": {
+                "respuesta": "ACEPTA",
+                "demoraSegundos": 1.000,
+                "llamadas": 0
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:51.712439700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-05",
+                  "vencimiento": "2026-06-15",
+                  "monto": 90.00,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 90.00,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:51.715402300-05:00",
+          "quien": "adanna",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/pagos",
+            "cabeceras": {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer ***",
+              "Idempotency-Key": "2087ac10-abd8-4af4-91d9-172ff809bedc"
+            },
+            "cuerpo": {
+              "entidad": "LUZ",
+              "numeroRecibo": "LUZ-9102",
+              "monto": 80.00
+            }
+          },
+          "duracion_ms": 1012,
+          "respuesta": {
+            "http": 201,
+            "cuerpo": {
+              "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+              "pago": {
+                "id": "17b00ed6-5957-4b62-a093-4dbd7ad3ae32",
+                "numeroOperacion": "0000000001",
+                "entidad": "LUZ",
+                "entidadNombre": "Luz Andina",
+                "numeroRecibo": "LUZ-9102",
+                "periodo": "2026-04",
+                "monto": 80.00,
+                "comision": 1.50,
+                "total": 81.50,
+                "estado": "CONFIRMADO",
+                "esperaCodigo": false,
+                "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+                "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+                "fechaAnulacion": null,
+                "tieneConstancia": true
+              }
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:52.728324800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9102",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9102",
+                  "periodo": "2026-04",
+                  "vencimiento": "2026-05-15",
+                  "monto": 80.00,
+                  "estado": "PAGADO",
+                  "montoEnEntidad": 80.00,
+                  "pagadoEnEntidad": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:28:52.731324900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T15:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 1
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 4918.50,
+                  "limiteUsadoPorDia": {
+                    "2026-03-31": 80.00
+                  },
+                  "pagos": 1
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": []
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        },
+        {
+          "hora": "2026-12-16T00:28:52.734324800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/recibos?numero=LUZ-9101",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "recibos": [
+                {
+                  "entidad": "LUZ",
+                  "cliente": "45678931",
+                  "numero": "LUZ-9101",
+                  "periodo": "2026-05",
+                  "vencimiento": "2026-06-15",
+                  "monto": 90.00,
+                  "estado": "PENDIENTE",
+                  "montoEnEntidad": 90.00,
+                  "pagadoEnEntidad": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

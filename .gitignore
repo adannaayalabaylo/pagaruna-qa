@@ -1,0 +1,29 @@
+# Material de apoyo: no se publica
+/Material/
+
+# Dependencias: se instalan de nuevo con npm
+node_modules/
+
+# Archivos compilados: iniciar.bat los crea de nuevo
+/7_Web/build/
+*.class
+
+# Datos que la web crea al usarse: se cargan de nuevo al iniciar
+/7_Web/datos/
+
+# Temporales
+*.tmp
+*.temp
+*.log
+*.bak
+~$*
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuración personal y secretos
+.env
+.env.*
+.claude/settings.local.json

@@ -1,0 +1,153 @@
+[00:27:39.820] === TC-02 [P2] Bloquear la cuenta al quinto fallo y desbloquearla a los 15:00 minutos exactos
+[00:27:39.820] --- F1 | Esperado: Cuarto fallo: HTTP 401 y "Correo o contraseña incorrectos." La cuenta no se bloquea
+[00:27:39.823] QA POST /qa/reiniciar {"fechaHora":"2026-03-31T10:00:00","congelado":true} -> HTTP 200 (3 ms) {"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:27:39.827] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (3 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:27:39.851] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (23 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:39.851] OK    Fallo previo 1: HTTP | esperado: 401 | obtenido: 401
+[00:27:39.876] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:39.876] OK    Fallo previo 2: HTTP | esperado: 401 | obtenido: 401
+[00:27:39.900] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:39.900] OK    Fallo previo 3: HTTP | esperado: 401 | obtenido: 401
+[00:27:39.924] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:39.925] OK    HTTP | esperado: 401 | obtenido: 401
+[00:27:39.925] OK    Mensaje | esperado: Correo o contraseña incorrectos. | obtenido: Correo o contraseña incorrectos.
+[00:27:39.930] QA GET /qa/estado -> HTTP 200 (4 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200...
+[00:27:39.930] OK    Cuenta bloqueada | esperado: no | obtenido: no
+[00:27:39.930] OK    Fallos contados | esperado: 4 | obtenido: 4
+[00:27:39.930] --- F2 | Esperado: Quinto fallo: HTTP 401 y "Correo o contraseña incorrectos." La cuenta queda bloqueada
+[00:27:39.933] QA POST /qa/reiniciar {"fechaHora":"2026-03-31T10:00:00","congelado":true} -> HTTP 200 (3 ms) {"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:27:39.936] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (2 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:27:39.962] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:39.962] OK    Fallo previo 1: HTTP | esperado: 401 | obtenido: 401
+[00:27:39.988] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:39.988] OK    Fallo previo 2: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.012] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.012] OK    Fallo previo 3: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.038] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.038] OK    Fallo previo 4: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.063] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.063] OK    HTTP | esperado: 401 | obtenido: 401
+[00:27:40.063] OK    Mensaje | esperado: Correo o contraseña incorrectos. | obtenido: Correo o contraseña incorrectos.
+[00:27:40.067] QA GET /qa/estado -> HTTP 200 (4 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200...
+[00:27:40.067] OK    Bloqueada hasta | esperado: 2026-03-31T10:15:00.000-05:00 | obtenido: 2026-03-31T10:15:00.000-05:00
+[00:27:40.067] --- F3 | Esperado: Sexto intento: HTTP 423 y "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+[00:27:40.071] QA POST /qa/reiniciar {"fechaHora":"2026-03-31T10:00:00","congelado":true} -> HTTP 200 (3 ms) {"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:27:40.074] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (3 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:27:40.100] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.100] OK    Fallo previo 1: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.124] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.124] OK    Fallo previo 2: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.150] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.150] OK    Fallo previo 3: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.175] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.175] OK    Fallo previo 4: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.199] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.199] OK    Fallo previo 5: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.224] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 423 (25 ms) {"mensaje":"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."}
+[00:27:40.224] OK    HTTP | esperado: 423 | obtenido: 423
+[00:27:40.224] OK    Mensaje | esperado: Demasiados intentos. Espera 15 minutos y vuelve a intentarlo. | obtenido: Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.
+[00:27:40.227] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200...
+[00:27:40.228] --- F4 | Esperado: Correo que no existe, quinto fallo: HTTP 401 y "Correo o contraseña incorrectos."
+[00:27:40.230] QA POST /qa/reiniciar {"fechaHora":"2026-03-31T10:00:00","congelado":true} -> HTTP 200 (2 ms) {"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:27:40.233] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (2 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:27:40.256] SIN SESIÓN POST /api/v1/sesiones {"correo":"nadie@example.com","contrasena":"***"} -> HTTP 401 (23 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.256] OK    Fallo previo 1: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.280] SIN SESIÓN POST /api/v1/sesiones {"correo":"nadie@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.280] OK    Fallo previo 2: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.306] SIN SESIÓN POST /api/v1/sesiones {"correo":"nadie@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.306] OK    Fallo previo 3: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.330] SIN SESIÓN POST /api/v1/sesiones {"correo":"nadie@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.330] OK    Fallo previo 4: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.356] SIN SESIÓN POST /api/v1/sesiones {"correo":"nadie@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.356] OK    HTTP | esperado: 401 | obtenido: 401
+[00:27:40.356] OK    Mensaje | esperado: Correo o contraseña incorrectos. | obtenido: Correo o contraseña incorrectos.
+[00:27:40.360] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200...
+[00:27:40.360] OK    Respuesta igual a la de F2, con un correo que existe | esperado: 401{"mensaje":"Correo o contraseña incorrectos."} | obtenido: 401{"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.360] --- F5 | Esperado: Correo que no existe, sexto intento: HTTP 423 y "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+[00:27:40.363] QA POST /qa/reiniciar {"fechaHora":"2026-03-31T10:00:00","congelado":true} -> HTTP 200 (3 ms) {"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:27:40.367] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (3 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:27:40.392] SIN SESIÓN POST /api/v1/sesiones {"correo":"nadie@example.com","contrasena":"***"} -> HTTP 401 (26 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.392] OK    Fallo previo 1: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.417] SIN SESIÓN POST /api/v1/sesiones {"correo":"nadie@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.417] OK    Fallo previo 2: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.441] SIN SESIÓN POST /api/v1/sesiones {"correo":"nadie@example.com","contrasena":"***"} -> HTTP 401 (23 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.441] OK    Fallo previo 3: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.466] SIN SESIÓN POST /api/v1/sesiones {"correo":"nadie@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.466] OK    Fallo previo 4: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.494] SIN SESIÓN POST /api/v1/sesiones {"correo":"nadie@example.com","contrasena":"***"} -> HTTP 401 (27 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.494] OK    Fallo previo 5: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.524] SIN SESIÓN POST /api/v1/sesiones {"correo":"nadie@example.com","contrasena":"***"} -> HTTP 423 (29 ms) {"mensaje":"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."}
+[00:27:40.524] OK    HTTP | esperado: 423 | obtenido: 423
+[00:27:40.524] OK    Mensaje | esperado: Demasiados intentos. Espera 15 minutos y vuelve a intentarlo. | obtenido: Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.
+[00:27:40.529] QA GET /qa/estado -> HTTP 200 (4 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200...
+[00:27:40.529] OK    Respuesta igual a la de F3, con un correo que existe | esperado: 423{"mensaje":"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."} | obtenido: 423{"mensaje":"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."}
+[00:27:40.529] --- F6 | Esperado: 4 fallos previos y contraseña correcta: HTTP 200. La cuenta de fallos vuelve a 0
+[00:27:40.532] QA POST /qa/reiniciar {"fechaHora":"2026-03-31T10:00:00","congelado":true} -> HTTP 200 (3 ms) {"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:27:40.536] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (3 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:27:40.562] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (26 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.563] OK    Fallo previo 1: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.588] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.588] OK    Fallo previo 2: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.613] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.613] OK    Fallo previo 3: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.638] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.639] OK    Fallo previo 4: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.663] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (25 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:27:40.663] OK    HTTP | esperado: 200 | obtenido: 200
+[00:27:40.667] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200...
+[00:27:40.667] OK    Fallos contados | esperado: 0 | obtenido: 0
+[00:27:40.667] --- F7 | Esperado: Bloqueada hace 14:59, contraseña correcta: HTTP 423 y "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+[00:27:40.669] QA POST /qa/reiniciar {"fechaHora":"2026-03-31T10:00:00","congelado":true} -> HTTP 200 (2 ms) {"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:27:40.672] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (2 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:27:40.697] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.697] OK    Fallo previo 1: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.723] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.723] OK    Fallo previo 2: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.748] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.748] OK    Fallo previo 3: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.777] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (28 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.777] OK    Fallo previo 4: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.805] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (27 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.805] OK    Fallo previo 5: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.810] QA POST /qa/reloj {"avanzar":{"minutos":14,"segundos":59}} -> HTTP 200 (4 ms) {"fechaHora":"2026-03-31T10:14:59.000-05:00","congelado":true}
+[00:27:40.841] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 423 (30 ms) {"mensaje":"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."}
+[00:27:40.841] OK    HTTP | esperado: 423 | obtenido: 423
+[00:27:40.841] OK    Mensaje | esperado: Demasiados intentos. Espera 15 minutos y vuelve a intentarlo. | obtenido: Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.
+[00:27:40.841] --- F8 | Esperado: Bloqueada hace 15:00, con un intento extra en el minuto 08:00, contraseña correcta: HTTP 200
+[00:27:40.845] QA POST /qa/reiniciar {"fechaHora":"2026-03-31T10:00:00","congelado":true} -> HTTP 200 (4 ms) {"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:27:40.849] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (4 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:27:40.877] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (28 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.878] OK    Fallo previo 1: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.907] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (29 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.907] OK    Fallo previo 2: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.935] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (27 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.935] OK    Fallo previo 3: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.961] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.961] OK    Fallo previo 4: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.986] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:40.986] OK    Fallo previo 5: HTTP | esperado: 401 | obtenido: 401
+[00:27:40.990] QA POST /qa/reloj {"avanzar":{"minutos":8,"segundos":0}} -> HTTP 200 (3 ms) {"fechaHora":"2026-03-31T10:08:00.000-05:00","congelado":true}
+[00:27:41.016] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 423 (25 ms) {"mensaje":"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."}
+[00:27:41.016] OK    Intento extra en el minuto 08:00: HTTP | esperado: 423 | obtenido: 423
+[00:27:41.019] QA POST /qa/reloj {"avanzar":{"minutos":7,"segundos":0}} -> HTTP 200 (3 ms) {"fechaHora":"2026-03-31T10:15:00.000-05:00","congelado":true}
+[00:27:41.045] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (27 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:27:41.045] OK    HTTP | esperado: 200 | obtenido: 200
+[00:27:41.045] OK    Se creó la sesión | esperado: sí | obtenido: sí
+[00:27:41.045] --- F9 | Esperado: Bloqueada hace 15:01, contraseña correcta: HTTP 200
+[00:27:41.048] QA POST /qa/reiniciar {"fechaHora":"2026-03-31T10:00:00","congelado":true} -> HTTP 200 (3 ms) {"fechaHora":"2026-03-31T10:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:27:41.051] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (2 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:27:41.076] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:41.076] OK    Fallo previo 1: HTTP | esperado: 401 | obtenido: 401
+[00:27:41.101] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:41.101] OK    Fallo previo 2: HTTP | esperado: 401 | obtenido: 401
+[00:27:41.126] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:41.126] OK    Fallo previo 3: HTTP | esperado: 401 | obtenido: 401
+[00:27:41.151] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (24 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:41.151] OK    Fallo previo 4: HTTP | esperado: 401 | obtenido: 401
+[00:27:41.176] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 401 (25 ms) {"mensaje":"Correo o contraseña incorrectos."}
+[00:27:41.176] OK    Fallo previo 5: HTTP | esperado: 401 | obtenido: 401
+[00:27:41.179] QA POST /qa/reloj {"avanzar":{"minutos":15,"segundos":1}} -> HTTP 200 (2 ms) {"fechaHora":"2026-03-31T10:15:01.000-05:00","congelado":true}
+[00:27:41.203] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (24 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:27:41.203] OK    HTTP | esperado: 200 | obtenido: 200
+[00:27:41.203] OK    Se creó la sesión | esperado: sí | obtenido: sí
+[00:27:41.203] === TC-02 PASSED en 1383 ms

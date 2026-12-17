@@ -1,0 +1,45 @@
+[00:49:02.473] === HYP-13: Dos consultas seguidas
+[00:49:02.473] FASE preparar
+[00:49:02.474] FASE preparar
+[00:49:02.479] POST /qa/reiniciar {"fechaHora":"2026-03-31T15:00:00","congelado":true} -> 200 {"fechaHora":"2026-03-31T15:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:49:02.728] NAVEGADOR POST /api/v1/sesiones  -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:49:02.745] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:49:02.745] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:49:03.194] FASE probar
+[00:49:03.206] PUT /qa/entidades/LUZ {"consulta":{"respuesta":"NORMAL","demoraSegundos":4}} -> 200 {"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":4,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1,"llamadas":0}}
+[00:49:03.690] OBSERVADO caso: botones durante la primera consulta: ["Consultar recibos"]
+[00:49:03.695] PUT /qa/entidades/LUZ {"consulta":{"respuesta":"NORMAL","demoraSegundos":1}} -> 200 {"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":1,"llamadas":1},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1,"llamadas":0}}
+[00:49:03.697] OBSERVADO caso: el código se puede cambiar: true
+[00:49:03.740] CAPTURA caso_1_en_curso.png
+[00:49:04.770] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678902  -> 200 {"entidad":"LUZ","cliente":"45678902","titular":"Rosa Ñ.","recibos":[{"numero":"LUZ-0004","periodo":"2026-04","vencimiento":"2026-05-15","monto":120,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:49:05.272] OBSERVADO caso: a los 1.9 s: ["LUZ-0004","45678902"]
+[00:49:05.306] CAPTURA caso_2_a_los_2s.png
+[00:49:07.274] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678901  -> 200 {"entidad":"LUZ","cliente":"45678901","titular":"Rosa M.","recibos":[{"numero":"LUZ-0001","periodo":"2026-03","vencimiento":"2026-04-15","monto":90,"pagable":true,"mensaje":null},{"numero":"LUZ-0002","periodo":"2026-04","vencimiento":"2026-05-15","mo
+[00:49:08.818] OBSERVADO caso: al final: {"codigo":"45678902","recibos":"LUZ-0004","texto":" / Recibos de Rosa Ñ. / LUZ-0004 / Periodo 2026-04 · Vence 15/05/2026 / S/ 120.00 / Pagar"}
+[00:49:08.871] CAPTURA caso_3_final.png
+[00:49:08.871] FASE preparar
+[00:49:08.878] POST /qa/reiniciar {"fechaHora":"2026-03-31T15:00:00","congelado":true} -> 200 {"fechaHora":"2026-03-31T15:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:49:09.165] NAVEGADOR POST /api/v1/sesiones  -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:49:09.180] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:49:09.180] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:49:09.619] FASE investigar
+[00:49:09.627] PUT /qa/entidades/LUZ {"consulta":{"respuesta":"NORMAL","demoraSegundos":4}} -> 200 {"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":4,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1,"llamadas":0}}
+[00:49:10.096] OBSERVADO variante_inversa: botones durante la primera consulta: ["Consultar recibos"]
+[00:49:10.102] PUT /qa/entidades/LUZ {"consulta":{"respuesta":"NORMAL","demoraSegundos":1}} -> 200 {"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":1,"llamadas":1},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1,"llamadas":0}}
+[00:49:10.105] OBSERVADO variante_inversa: el código se puede cambiar: true
+[00:49:10.154] CAPTURA variante_inversa_1_en_curso.png
+[00:49:11.186] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678901  -> 200 {"entidad":"LUZ","cliente":"45678901","titular":"Rosa M.","recibos":[{"numero":"LUZ-0001","periodo":"2026-03","vencimiento":"2026-04-15","monto":90,"pagable":true,"mensaje":null},{"numero":"LUZ-0002","periodo":"2026-04","vencimiento":"2026-05-15","mo
+[00:49:11.676] OBSERVADO variante_inversa: a los 1.9 s: ["LUZ-0001,LUZ-0002,LUZ-0003","45678901"]
+[00:49:11.722] CAPTURA variante_inversa_2_a_los_2s.png
+[00:49:13.686] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678902  -> 200 {"entidad":"LUZ","cliente":"45678902","titular":"Rosa Ñ.","recibos":[{"numero":"LUZ-0004","periodo":"2026-04","vencimiento":"2026-05-15","monto":120,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:49:15.238] OBSERVADO variante_inversa: al final: {"codigo":"45678901","recibos":"LUZ-0001,LUZ-0002,LUZ-0003","texto":" / Recibos de Rosa M. / Paga primero el más antiguo. / LUZ-0001 / Periodo 2026-03 · Vence 15/04/2026 / S/ 90.00 / Pagar / LUZ-0002 / Periodo 2026-04 · Vence 15/05/2026 / S/ 80.00 / Pagar / LUZ-0003 / Periodo 2026-05 · Vence 15/06/2026 / S/ 75.00 / Pagar"}
+[00:49:15.280] CAPTURA variante_inversa_3_final.png
+[00:49:15.280] FASE preparar
+[00:49:15.287] POST /qa/reiniciar {"fechaHora":"2026-03-31T15:00:00","congelado":true} -> 200 {"fechaHora":"2026-03-31T15:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:49:15.542] NAVEGADOR POST /api/v1/sesiones  -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:49:15.558] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:49:15.558] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:49:16.008] FASE investigar
+[00:49:16.274] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678901  -> 200 {"entidad":"LUZ","cliente":"45678901","titular":"Rosa M.","recibos":[{"numero":"LUZ-0001","periodo":"2026-03","vencimiento":"2026-04-15","monto":90,"pagable":true,"mensaje":null},{"numero":"LUZ-0002","periodo":"2026-04","vencimiento":"2026-05-15","mo
+[00:49:17.035] CAPTURA variante_cambia_codigo.png
+[00:49:17.057] OBSERVADO Variante: cambia el código sin consultar: {"recibos":"LUZ-0001,LUZ-0002,LUZ-0003","codigo":"45678902","botones":["Consultar recibos","Pagar LUZ-0001","Pagar LUZ-0002","Pagar LUZ-0003"]}

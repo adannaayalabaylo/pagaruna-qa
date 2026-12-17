@@ -1,0 +1,907 @@
+{
+ "sesion": "SBTM-002",
+ "hipotesis": "HYP-11",
+ "titulo": "Código en el motivo de anulación",
+ "inicio": "2026-12-16T05:48:29.298Z",
+ "fin": "2026-12-16T05:48:44.722Z",
+ "observaciones": [
+  {
+   "hora": "00:48:33",
+   "que": "Supervisor tras anular",
+   "obtenido": "Anular un pago / Número de operación (10 dígitos) / Buscar / Operación 0000000001 / Estado / Anulado / Cliente / a***@example.com / Entidad / Luz Andina / Recibo / LUZ-0004 (2026-04) / Monto / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Inicio / 31/03/2026 15:00:00 / Confirmación / 31/03/2026 15:00:00 / Anulación / 31/03/2026 15:00:00 / Anulado por / supervisor.prueba@example.com / Motivo / <script>alert(1)</script> / Pago anulado. Se devolvieron S/ 121.50 al cliente."
+  },
+  {
+   "hora": "00:48:34",
+   "que": "Supervisor abre el pago",
+   "obtenido": "Anular un pago / Número de operación (10 dígitos) / Buscar / Operación 0000000001 / Estado / Anulado / Cliente / a***@example.com / Entidad / Luz Andina / Recibo / LUZ-0004 (2026-04) / Monto / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Inicio / 31/03/2026 15:00:00 / Confirmación / 31/03/2026 15:00:00 / Anulación / 31/03/2026 15:00:00 / Anulado por / supervisor.prueba@example.com / Motivo / <script>alert(1)</script> / Pago anulado. Se devolvieron S/ 121.50 al cliente."
+  },
+  {
+   "hora": "00:48:34",
+   "que": "El Supervisor ve el motivo tal como se escribió",
+   "obtenido": true
+  },
+  {
+   "hora": "00:48:36",
+   "que": "Adanna abre el pago",
+   "obtenido": "Estado de tu pago / Tu pago fue anulado. Te devolvimos S/ 121.50. / Estado / Anulado / Número de operación / 0000000001 / Entidad / Luz Andina / Recibo / LUZ-0004 (2026-04) / Monto / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Inicio / 31/03/2026 15:00:00 / Confirmación / 31/03/2026 15:00:00 / Anulación / 31/03/2026 15:00:00 / Constancia / Ver historial / Pagar otro recibo"
+  },
+  {
+   "hora": "00:48:36",
+   "que": "Adanna ve el motivo tal como se escribió",
+   "obtenido": false
+  },
+  {
+   "hora": "00:48:36",
+   "que": "Ventanas abiertas (Supervisor, Adanna)",
+   "obtenido": [
+    [],
+    []
+   ]
+  },
+  {
+   "hora": "00:48:36",
+   "que": "Etiquetas coladas en la página",
+   "obtenido": [
+    0,
+    0
+   ]
+  },
+  {
+   "hora": "00:48:37",
+   "que": "Motivo guardado",
+   "obtenido": {
+    "id": "6f7b2a1b-b766-41fd-8f77-ed7948b72b3f",
+    "numeroOperacion": "0000000001",
+    "entidad": "LUZ",
+    "entidadNombre": "Luz Andina",
+    "numeroRecibo": "LUZ-0004",
+    "periodo": "2026-04",
+    "monto": 120,
+    "comision": 1.5,
+    "total": 121.5,
+    "estado": "ANULADO",
+    "esperaCodigo": false,
+    "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+    "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+    "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+    "tieneConstancia": true
+   }
+  },
+  {
+   "hora": "00:48:37",
+   "que": "Correos a Adanna que traen el motivo",
+   "obtenido": [
+    false,
+    false
+   ]
+  },
+  {
+   "hora": "00:48:41",
+   "que": "Supervisor tras anular",
+   "obtenido": "Anular un pago / Número de operación (10 dígitos) / Buscar / Operación 0000000001 / Estado / Anulado / Cliente / a***@example.com / Entidad / Luz Andina / Recibo / LUZ-0004 (2026-04) / Monto / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Inicio / 31/03/2026 15:00:00 / Confirmación / 31/03/2026 15:00:00 / Anulación / 31/03/2026 15:00:00 / Anulado por / supervisor.prueba@example.com / Motivo / <img src=x onerror=alert(1)> \"comillas\" & ñ / Pago anulado. Se devolvieron S/ 121.50 al cliente."
+  },
+  {
+   "hora": "00:48:42",
+   "que": "Supervisor abre el pago",
+   "obtenido": "Anular un pago / Número de operación (10 dígitos) / Buscar / Operación 0000000001 / Estado / Anulado / Cliente / a***@example.com / Entidad / Luz Andina / Recibo / LUZ-0004 (2026-04) / Monto / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Inicio / 31/03/2026 15:00:00 / Confirmación / 31/03/2026 15:00:00 / Anulación / 31/03/2026 15:00:00 / Anulado por / supervisor.prueba@example.com / Motivo / <img src=x onerror=alert(1)> \"comillas\" & ñ / Pago anulado. Se devolvieron S/ 121.50 al cliente."
+  },
+  {
+   "hora": "00:48:42",
+   "que": "El Supervisor ve el motivo tal como se escribió",
+   "obtenido": true
+  },
+  {
+   "hora": "00:48:44",
+   "que": "Adanna abre el pago",
+   "obtenido": "Estado de tu pago / Tu pago fue anulado. Te devolvimos S/ 121.50. / Estado / Anulado / Número de operación / 0000000001 / Entidad / Luz Andina / Recibo / LUZ-0004 (2026-04) / Monto / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Inicio / 31/03/2026 15:00:00 / Confirmación / 31/03/2026 15:00:00 / Anulación / 31/03/2026 15:00:00 / Constancia / Ver historial / Pagar otro recibo"
+  },
+  {
+   "hora": "00:48:44",
+   "que": "Adanna ve el motivo tal como se escribió",
+   "obtenido": false
+  },
+  {
+   "hora": "00:48:44",
+   "que": "Ventanas abiertas (Supervisor, Adanna)",
+   "obtenido": [
+    [],
+    []
+   ]
+  },
+  {
+   "hora": "00:48:44",
+   "que": "Etiquetas coladas en la página",
+   "obtenido": [
+    0,
+    0
+   ]
+  },
+  {
+   "hora": "00:48:44",
+   "que": "Motivo guardado",
+   "obtenido": {
+    "id": "801d6861-1856-4b01-9e32-959d63bec4d7",
+    "numeroOperacion": "0000000001",
+    "entidad": "LUZ",
+    "entidadNombre": "Luz Andina",
+    "numeroRecibo": "LUZ-0004",
+    "periodo": "2026-04",
+    "monto": 120,
+    "comision": 1.5,
+    "total": 121.5,
+    "estado": "ANULADO",
+    "esperaCodigo": false,
+    "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+    "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+    "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+    "tieneConstancia": true
+   }
+  },
+  {
+   "hora": "00:48:44",
+   "que": "Correos a Adanna que traen el motivo",
+   "obtenido": [
+    false,
+    false
+   ]
+  }
+ ],
+ "notas": [
+  {
+   "hora": "00:48:30",
+   "texto": "El pago de Adanna es el 0000000001: la web numera desde ahí, como permite CP-04."
+  },
+  {
+   "hora": "00:48:38",
+   "texto": "El pago de Adanna es el 0000000001: la web numera desde ahí, como permite CP-04."
+  }
+ ],
+ "peticiones": [
+  {
+   "hora": "2026-12-16T05:48:29.299Z",
+   "origen": "herramienta de QA",
+   "metodo": "POST",
+   "ruta": "/qa/reiniciar",
+   "cuerpo": {
+    "fechaHora": "2026-03-31T15:00:00",
+    "congelado": true
+   },
+   "http": 200,
+   "ms": 9,
+   "respuesta": {
+    "fechaHora": "2026-03-31T15:00:00.000-05:00",
+    "congelado": true,
+    "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:29.308Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 67,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:29.375Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/pagos",
+   "clave": "1e663dcf-5cd9-40ea-9d7e-008d5dafcbd7",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "numeroRecibo": "LUZ-0004",
+    "monto": 120
+   },
+   "http": 201,
+   "ms": 1016,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "6f7b2a1b-b766-41fd-8f77-ed7948b72b3f",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:30.656Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "supervisor.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "respuesta": {
+    "token": "***",
+    "rol": "SUPERVISOR",
+    "nombre": "Supervisor Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:31.191Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos?numeroOperacion=0000000001",
+   "http": 200,
+   "respuesta": {
+    "mensaje": null,
+    "pago": {
+     "id": "6f7b2a1b-b766-41fd-8f77-ed7948b72b3f",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true,
+     "cliente": "a***@example.com",
+     "anularAntesDe": "2026-03-31T22:00:00.000-05:00",
+     "motivoAnulacion": null,
+     "supervisor": null
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:31.741Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/pagos/6f7b2a1b-b766-41fd-8f77-ed7948b72b3f/anulacion",
+   "cuerpo": {
+    "motivo": "<script>alert(1)</script>"
+   },
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Pago anulado. Se devolvieron S/ 121.50 al cliente.",
+    "pago": {
+     "id": "6f7b2a1b-b766-41fd-8f77-ed7948b72b3f",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "ANULADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+     "tieneConstancia": true,
+     "cliente": "a***@example.com",
+     "anularAntesDe": null,
+     "motivoAnulacion": "<script>alert(1)</script>",
+     "supervisor": "supervisor.prueba@example.com"
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:34.239Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos?numeroOperacion=0000000001",
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Pago anulado. Se devolvieron S/ 121.50 al cliente.",
+    "pago": {
+     "id": "6f7b2a1b-b766-41fd-8f77-ed7948b72b3f",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "ANULADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+     "tieneConstancia": true,
+     "cliente": "a***@example.com",
+     "anularAntesDe": null,
+     "motivoAnulacion": "<script>alert(1)</script>",
+     "supervisor": "supervisor.prueba@example.com"
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:35.147Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:35.191Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades",
+   "http": 200,
+   "respuesta": {
+    "entidades": [
+     {
+      "codigo": "LUZ",
+      "nombre": "Luz Andina",
+      "digitos": 8
+     },
+     {
+      "codigo": "AGU",
+      "nombre": "Aguas del Valle",
+      "digitos": 8
+     },
+     {
+      "codigo": "EDU",
+      "nombre": "Instituto Amaru",
+      "digitos": 8
+     },
+     {
+      "codigo": "INT",
+      "nombre": "RedNube",
+      "digitos": 10
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:35.191Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:35.691Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos?entidad=&desde=&hasta=&pagina=1",
+   "http": 200,
+   "respuesta": {
+    "pagina": 1,
+    "totalPaginas": 1,
+    "totalPagos": 1,
+    "pagos": [
+     {
+      "id": "6f7b2a1b-b766-41fd-8f77-ed7948b72b3f",
+      "numeroOperacion": "0000000001",
+      "entidad": "LUZ",
+      "entidadNombre": "Luz Andina",
+      "numeroRecibo": "LUZ-0004",
+      "periodo": "2026-04",
+      "monto": 120,
+      "comision": 1.5,
+      "total": 121.5,
+      "estado": "ANULADO",
+      "esperaCodigo": false,
+      "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+      "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+      "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+      "tieneConstancia": true
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:36.233Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/6f7b2a1b-b766-41fd-8f77-ed7948b72b3f",
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Tu pago fue anulado. Te devolvimos S/ 121.50.",
+    "pago": {
+     "id": "6f7b2a1b-b766-41fd-8f77-ed7948b72b3f",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "ANULADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:36.940Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 73,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:37.013Z",
+   "origen": "directo",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/6f7b2a1b-b766-41fd-8f77-ed7948b72b3f",
+   "http": 200,
+   "ms": 7,
+   "respuesta": {
+    "mensaje": "Tu pago fue anulado. Te devolvimos S/ 121.50.",
+    "pago": {
+     "id": "6f7b2a1b-b766-41fd-8f77-ed7948b72b3f",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "ANULADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:37.020Z",
+   "origen": "herramienta de QA",
+   "metodo": "GET",
+   "ruta": "/qa/correos?para=adanna.prueba@example.com",
+   "http": 200,
+   "ms": 5,
+   "respuesta": {
+    "correos": [
+     {
+      "fechaHora": "2026-03-31T15:00:00.000-05:00",
+      "para": "adanna.prueba@example.com",
+      "asunto": "Tu pago está confirmado",
+      "texto": "Operación 0000000001. Estado: CONFIRMADO.",
+      "numeroOperacion": "0000000001"
+     },
+     {
+      "fechaHora": "2026-03-31T15:00:00.000-05:00",
+      "para": "adanna.prueba@example.com",
+      "asunto": "Tu pago se anuló",
+      "texto": "Operación 0000000001. Estado: ANULADO. El recibo vuelve a estar pendiente.",
+      "numeroOperacion": "0000000001"
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:37.025Z",
+   "origen": "herramienta de QA",
+   "metodo": "POST",
+   "ruta": "/qa/reiniciar",
+   "cuerpo": {
+    "fechaHora": "2026-03-31T15:00:00",
+    "congelado": true
+   },
+   "http": 200,
+   "ms": 8,
+   "respuesta": {
+    "fechaHora": "2026-03-31T15:00:00.000-05:00",
+    "congelado": true,
+    "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:37.033Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 66,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:37.100Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/pagos",
+   "clave": "389ed6ff-552d-42a8-a1f7-876e7c5ad532",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "numeroRecibo": "LUZ-0004",
+    "monto": 120
+   },
+   "http": 201,
+   "ms": 1014,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "801d6861-1856-4b01-9e32-959d63bec4d7",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:38.339Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "supervisor.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "respuesta": {
+    "token": "***",
+    "rol": "SUPERVISOR",
+    "nombre": "Supervisor Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:38.880Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos?numeroOperacion=0000000001",
+   "http": 200,
+   "respuesta": {
+    "mensaje": null,
+    "pago": {
+     "id": "801d6861-1856-4b01-9e32-959d63bec4d7",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true,
+     "cliente": "a***@example.com",
+     "anularAntesDe": "2026-03-31T22:00:00.000-05:00",
+     "motivoAnulacion": null,
+     "supervisor": null
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:39.412Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/pagos/801d6861-1856-4b01-9e32-959d63bec4d7/anulacion",
+   "cuerpo": {
+    "motivo": "<img src=x onerror=alert(1)> \"comillas\" & ñ"
+   },
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Pago anulado. Se devolvieron S/ 121.50 al cliente.",
+    "pago": {
+     "id": "801d6861-1856-4b01-9e32-959d63bec4d7",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "ANULADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+     "tieneConstancia": true,
+     "cliente": "a***@example.com",
+     "anularAntesDe": null,
+     "motivoAnulacion": "<img src=x onerror=alert(1)> \"comillas\" & ñ",
+     "supervisor": "supervisor.prueba@example.com"
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:41.942Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos?numeroOperacion=0000000001",
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Pago anulado. Se devolvieron S/ 121.50 al cliente.",
+    "pago": {
+     "id": "801d6861-1856-4b01-9e32-959d63bec4d7",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "ANULADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+     "tieneConstancia": true,
+     "cliente": "a***@example.com",
+     "anularAntesDe": null,
+     "motivoAnulacion": "<img src=x onerror=alert(1)> \"comillas\" & ñ",
+     "supervisor": "supervisor.prueba@example.com"
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:42.873Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:42.928Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades",
+   "http": 200,
+   "respuesta": {
+    "entidades": [
+     {
+      "codigo": "LUZ",
+      "nombre": "Luz Andina",
+      "digitos": 8
+     },
+     {
+      "codigo": "AGU",
+      "nombre": "Aguas del Valle",
+      "digitos": 8
+     },
+     {
+      "codigo": "EDU",
+      "nombre": "Instituto Amaru",
+      "digitos": 8
+     },
+     {
+      "codigo": "INT",
+      "nombre": "RedNube",
+      "digitos": 10
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:42.928Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:43.404Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos?entidad=&desde=&hasta=&pagina=1",
+   "http": 200,
+   "respuesta": {
+    "pagina": 1,
+    "totalPaginas": 1,
+    "totalPagos": 1,
+    "pagos": [
+     {
+      "id": "801d6861-1856-4b01-9e32-959d63bec4d7",
+      "numeroOperacion": "0000000001",
+      "entidad": "LUZ",
+      "entidadNombre": "Luz Andina",
+      "numeroRecibo": "LUZ-0004",
+      "periodo": "2026-04",
+      "monto": 120,
+      "comision": 1.5,
+      "total": 121.5,
+      "estado": "ANULADO",
+      "esperaCodigo": false,
+      "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+      "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+      "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+      "tieneConstancia": true
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:43.937Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/801d6861-1856-4b01-9e32-959d63bec4d7",
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Tu pago fue anulado. Te devolvimos S/ 121.50.",
+    "pago": {
+     "id": "801d6861-1856-4b01-9e32-959d63bec4d7",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "ANULADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:44.617Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 86,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:44.703Z",
+   "origen": "directo",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/801d6861-1856-4b01-9e32-959d63bec4d7",
+   "http": 200,
+   "ms": 9,
+   "respuesta": {
+    "mensaje": "Tu pago fue anulado. Te devolvimos S/ 121.50.",
+    "pago": {
+     "id": "801d6861-1856-4b01-9e32-959d63bec4d7",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0004",
+     "periodo": "2026-04",
+     "monto": 120,
+     "comision": 1.5,
+     "total": 121.5,
+     "estado": "ANULADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": "2026-03-31T15:00:00.000-05:00",
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:44.712Z",
+   "origen": "herramienta de QA",
+   "metodo": "GET",
+   "ruta": "/qa/correos?para=adanna.prueba@example.com",
+   "http": 200,
+   "ms": 10,
+   "respuesta": {
+    "correos": [
+     {
+      "fechaHora": "2026-03-31T15:00:00.000-05:00",
+      "para": "adanna.prueba@example.com",
+      "asunto": "Tu pago está confirmado",
+      "texto": "Operación 0000000001. Estado: CONFIRMADO.",
+      "numeroOperacion": "0000000001"
+     },
+     {
+      "fechaHora": "2026-03-31T15:00:00.000-05:00",
+      "para": "adanna.prueba@example.com",
+      "asunto": "Tu pago se anuló",
+      "texto": "Operación 0000000001. Estado: ANULADO. El recibo vuelve a estar pendiente.",
+      "numeroOperacion": "0000000001"
+     }
+    ]
+   }
+  }
+ ]
+}

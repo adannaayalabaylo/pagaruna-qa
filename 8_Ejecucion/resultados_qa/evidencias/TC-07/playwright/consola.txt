@@ -1,0 +1,41 @@
+[00:41:53.863] INICIO F1: volver atrás sin confirmar
+[00:41:55.004]   OK    NOTA: LUZ-0004 es de 2026-04 en la web, no de 2026-03. El número de operación es el que asigna la web, como permite CP-04.
+[00:41:55.004]   OK    Recibos del código 45678902 | esperado: LUZ-0004 PENDIENTE 120 | obtenido: LUZ-0004 PENDIENTE 120
+[00:41:55.004]   OK    Monto en pantalla | esperado: S/ 120.00 | obtenido: S/ 120.00
+[00:41:55.004]   OK    Comisión en pantalla | esperado: S/ 1.50 | obtenido: S/ 1.50
+[00:41:55.004]   OK    Total en pantalla | esperado: S/ 121.50 | obtenido: S/ 121.50
+[00:41:55.004]   OK    Saldo actual en pantalla | esperado: S/ 5,000.00 | obtenido: S/ 5,000.00
+[00:41:55.004]   OK    Saldo final en pantalla | esperado: S/ 4,878.50 | obtenido: S/ 4,878.50
+[00:41:55.006]   OK    ARCHIVO: F1_1_montos.png
+[00:41:55.006]   OK    ARCHIVO: F1_2_volver.png
+[00:41:55.006]   OK    Envíos de pago del navegador | esperado: 0 | obtenido: 0
+[00:41:55.006]   OK    Pagos creados | esperado: 0 | obtenido: 0
+[00:41:55.006]   OK    Estado de LUZ-0004 | esperado: PENDIENTE | obtenido: PENDIENTE
+[00:41:55.006]   OK    Saldo | esperado: 5000 | obtenido: 5000
+[00:41:55.006] FIN F1: volver atrás sin confirmar: PASSED (888 ms)
+[00:41:55.006] INICIO F2: confirmar el pago
+[00:41:56.743]   OK    NOTA: LUZ-0004 es de 2026-04 en la web, no de 2026-03. El número de operación es el que asigna la web, como permite CP-04.
+[00:41:56.743]   OK    Recibos del código 45678902 | esperado: LUZ-0004 PENDIENTE 120 | obtenido: LUZ-0004 PENDIENTE 120
+[00:41:56.743]   OK    Monto en pantalla | esperado: S/ 120.00 | obtenido: S/ 120.00
+[00:41:56.743]   OK    Comisión en pantalla | esperado: S/ 1.50 | obtenido: S/ 1.50
+[00:41:56.743]   OK    Total en pantalla | esperado: S/ 121.50 | obtenido: S/ 121.50
+[00:41:56.743]   OK    Saldo actual en pantalla | esperado: S/ 5,000.00 | obtenido: S/ 5,000.00
+[00:41:56.743]   OK    Saldo final en pantalla | esperado: S/ 4,878.50 | obtenido: S/ 4,878.50
+[00:41:56.743]   OK    ARCHIVO: F2_1_montos.png
+[00:41:56.743]   OK    HTTP del pago | esperado: 201 | obtenido: 201
+[00:41:56.743]   OK    Mensaje del servidor | esperado: Pago confirmado. Número de operación: 0000000001. | obtenido: Pago confirmado. Número de operación: 0000000001.
+[00:41:56.743]   OK    Mensaje visible en pantalla | esperado: 1 | obtenido: 1
+[00:41:56.743]   OK    ARCHIVO: F2_2_confirmado.png
+[00:41:56.743]   OK    Estado del pago | esperado: CONFIRMADO | obtenido: CONFIRMADO
+[00:41:56.744]   OK    Estado de LUZ-0004 | esperado: PAGADO | obtenido: PAGADO
+[00:41:56.744]   OK    Saldo | esperado: 4878.5 | obtenido: 4878.5
+[00:41:56.744] FIN F2: confirmar el pago: PASSED (1737 ms)
+[00:41:56.744] INICIO En conjunto: el registro guarda el pago de F2
+[00:41:56.755]   OK    Registros de pago | esperado: 1 | obtenido: 1
+[00:41:56.755]   OK    Usuario | esperado: adanna.prueba@example.com | obtenido: adanna.prueba@example.com
+[00:41:56.755]   OK    Número de operación | esperado: 0000000001 | obtenido: 0000000001
+[00:41:56.755]   OK    Fecha y hora de Lima igual a la confirmación | esperado: 2026-12-16T00:41:56.671-05:00 | obtenido: 2026-12-16T00:41:56.671-05:00
+[00:41:56.755]   OK    La hora es de Lima (UTC-5) | esperado: true | obtenido: true
+[00:41:56.755]   OK    Resultado | esperado: CONFIRMADO | obtenido: CONFIRMADO
+[00:41:56.755] FIN En conjunto: el registro guarda el pago de F2: PASSED (10 ms)
+[00:42:16.481] TC-07: PASSED

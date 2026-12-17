@@ -1,0 +1,40 @@
+[00:49:49.706] === HYP-05: Seguimiento: salir mientras el pago se envía
+[00:49:49.706] FASE preparar
+[00:49:49.706] NOTA: Seguimiento de las variantes de la primera pasada: salir de la pantalla mientras el pago se envía.
+[00:49:49.707] FASE preparar
+[00:49:49.726] POST /qa/reiniciar {"fechaHora":"2026-03-31T15:00:00","congelado":true} -> 200 {"fechaHora":"2026-03-31T15:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:49:50.339] NAVEGADOR POST /api/v1/sesiones  -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:49:50.355] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:49:50.357] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:49:51.038] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678902  -> 200 {"entidad":"LUZ","cliente":"45678902","titular":"Rosa Ñ.","recibos":[{"numero":"LUZ-0004","periodo":"2026-04","vencimiento":"2026-05-15","monto":120,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:49:51.469] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:49:51.502] FASE investigar
+[00:49:51.841] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":4878.5,"comision":1.5,"limiteDiario":3000,"limiteUsado":120,"limiteDisponible":2880}
+[00:49:52.542] NAVEGADOR POST /api/v1/pagos [clave 172349a5-cac6-4dfc-ad95-9ca6cc4a080a] -> 201 {"mensaje":"Pago confirmado. Número de operación: 0000000001.","pago":{"id":"ef419201-d12d-438c-a17e-74f07279a5d8","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0004","periodo":"2026-04","monto":120,"
+[00:49:53.729] CAPTURA 8_seguimiento_atras_en_curso.png
+[00:49:53.766] OBSERVADO Atrás en curso: botones: ["Consultar recibos","Pagar LUZ-0004"]
+[00:49:53.777] GET /qa/recibos?numero=LUZ-0004  -> 200 {"recibos":[{"entidad":"LUZ","cliente":"45678902","numero":"LUZ-0004","periodo":"2026-04","vencimiento":"2026-05-15","monto":120,"estado":"PAGADO","montoEnEntidad":120,"pagadoEnEntidad":true}]}
+[00:49:53.778] OBSERVADO El recibo en el servidor: PAGADO
+[00:49:53.812] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":4878.5,"comision":1.5,"limiteDiario":3000,"limiteUsado":120,"limiteDisponible":2880}
+[00:49:54.518] OBSERVADO Pulsa Pagar en la lista: Confirma tu pago / Entidad / Luz Andina / Recibo / LUZ-0004 (2026-04) / Monto / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Saldo actual / S/ 4,878.50 / Saldo final / S/ 4,757.00 / Pagar S/ 121.50 / Volver
+[00:49:54.592] CAPTURA 9_seguimiento_confirmar_otra_vez.png
+[00:49:54.624] NAVEGADOR POST /api/v1/pagos [clave 7464db87-6457-4661-a015-cf8a3c89193e] -> 409 {"mensaje":"Este recibo ya fue pagado o está en proceso."}
+[00:49:56.436] OBSERVADO Pulsa Pagar otra vez: Confirma tu pago / Entidad / Luz Andina / Recibo / LUZ-0004 (2026-04) / Monto / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Saldo actual / S/ 4,878.50 / Saldo final / S/ 4,757.00 / Este recibo ya fue pagado o está en proceso. / Pagar S/ 121.50 / Volver
+[00:49:56.492] CAPTURA 10_seguimiento_respuesta.png
+[00:49:56.504] OBSERVADO Cierre: {"saldo":4878.5,"pagos":1}
+[00:49:56.565] NAVEGADOR GET /api/v1/pagos?entidad=&desde=&hasta=&pagina=1  -> 200 {"pagina":1,"totalPaginas":1,"totalPagos":1,"pagos":[{"id":"ef419201-d12d-438c-a17e-74f07279a5d8","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0004","periodo":"2026-04","monto":120,"comision":1.5,"to
+[00:49:57.058] OBSERVADO Historial:  / 0000000001	Luz Andina	LUZ-0004	S/ 120.00	S/ 1.50	31/03/2026 15:00:00	Confirmado / Ver / Constancia / Anterior / Página 1 de 1 / Siguiente
+[00:49:57.058] FASE preparar
+[00:49:57.069] POST /qa/reiniciar {"fechaHora":"2026-03-31T15:00:00","congelado":true} -> 200 {"fechaHora":"2026-03-31T15:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:49:57.408] NAVEGADOR POST /api/v1/sesiones  -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:49:57.423] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:49:57.424] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:49:58.102] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678902  -> 200 {"entidad":"LUZ","cliente":"45678902","titular":"Rosa Ñ.","recibos":[{"numero":"LUZ-0004","periodo":"2026-04","vencimiento":"2026-05-15","monto":120,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:49:58.524] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:49:58.525] FASE investigar
+[00:49:58.871] NAVEGADOR POST /api/v1/pagos [clave 994fed42-cbc8-4af9-8738-0420d81ef001] -> SIN RESPUESTA net::ERR_ABORTED null
+[00:49:58.890] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:49:58.890] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":4878.5,"comision":1.5,"limiteDiario":3000,"limiteUsado":120,"limiteDisponible":2880}
+[00:49:59.222] OBSERVADO F5 en curso, a los 0.6 s: Paga tus recibos / Tu saldo / S/ 4,878.50 / Hoy puedes pagar hasta / S/ 2,880.00 / Comisión por recibo / S/ 1.50 / Entidad / Luz Andina / Aguas del Valle / Instituto Amaru / RedNube / Código de cliente / El código tiene 8 dígitos. / Consultar recibos
+[00:50:00.725] OBSERVADO F5 en curso: la pantalla avisa del pago: false
+[00:50:00.731] OBSERVADO F5 en curso: cierre: {"saldo":4878.5,"pagos":1}

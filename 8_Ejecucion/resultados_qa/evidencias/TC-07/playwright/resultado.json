@@ -1,0 +1,224 @@
+{
+  "caso": "TC-07",
+  "herramienta": "Playwright 1.66.0",
+  "navegador": "Google Chrome instalado (channel chrome)",
+  "resultado": "PASSED",
+  "inicio": "2026-12-16T00:41:53.861",
+  "duracion_ms": 2635,
+  "filas": [
+    {
+      "fila": "F1: volver atrás sin confirmar",
+      "resultado": "PASSED",
+      "estado_playwright": "passed",
+      "inicio": "2026-12-16T00:41:53.861",
+      "duracion_ms": 888,
+      "comprobaciones": [
+        {
+          "comprobacion": "Recibos del código 45678902",
+          "esperado": "LUZ-0004 PENDIENTE 120",
+          "obtenido": "LUZ-0004 PENDIENTE 120",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto en pantalla",
+          "esperado": "S/ 120.00",
+          "obtenido": "S/ 120.00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Comisión en pantalla",
+          "esperado": "S/ 1.50",
+          "obtenido": "S/ 1.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Total en pantalla",
+          "esperado": "S/ 121.50",
+          "obtenido": "S/ 121.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo actual en pantalla",
+          "esperado": "S/ 5,000.00",
+          "obtenido": "S/ 5,000.00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo final en pantalla",
+          "esperado": "S/ 4,878.50",
+          "obtenido": "S/ 4,878.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Envíos de pago del navegador",
+          "esperado": "0",
+          "obtenido": "0",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Pagos creados",
+          "esperado": "0",
+          "obtenido": "0",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado de LUZ-0004",
+          "esperado": "PENDIENTE",
+          "obtenido": "PENDIENTE",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo",
+          "esperado": "5000",
+          "obtenido": "5000",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [
+        "LUZ-0004 es de 2026-04 en la web, no de 2026-03. El número de operación es el que asigna la web, como permite CP-04."
+      ],
+      "archivos": [
+        "F1_1_montos.png",
+        "F1_2_volver.png"
+      ],
+      "errores": []
+    },
+    {
+      "fila": "F2: confirmar el pago",
+      "resultado": "PASSED",
+      "estado_playwright": "passed",
+      "inicio": "2026-12-16T00:41:55.003",
+      "duracion_ms": 1737,
+      "comprobaciones": [
+        {
+          "comprobacion": "Recibos del código 45678902",
+          "esperado": "LUZ-0004 PENDIENTE 120",
+          "obtenido": "LUZ-0004 PENDIENTE 120",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Monto en pantalla",
+          "esperado": "S/ 120.00",
+          "obtenido": "S/ 120.00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Comisión en pantalla",
+          "esperado": "S/ 1.50",
+          "obtenido": "S/ 1.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Total en pantalla",
+          "esperado": "S/ 121.50",
+          "obtenido": "S/ 121.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo actual en pantalla",
+          "esperado": "S/ 5,000.00",
+          "obtenido": "S/ 5,000.00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo final en pantalla",
+          "esperado": "S/ 4,878.50",
+          "obtenido": "S/ 4,878.50",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP del pago",
+          "esperado": "201",
+          "obtenido": "201",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje del servidor",
+          "esperado": "Pago confirmado. Número de operación: 0000000001.",
+          "obtenido": "Pago confirmado. Número de operación: 0000000001.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje visible en pantalla",
+          "esperado": "1",
+          "obtenido": "1",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado del pago",
+          "esperado": "CONFIRMADO",
+          "obtenido": "CONFIRMADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Estado de LUZ-0004",
+          "esperado": "PAGADO",
+          "obtenido": "PAGADO",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Saldo",
+          "esperado": "4878.5",
+          "obtenido": "4878.5",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [
+        "LUZ-0004 es de 2026-04 en la web, no de 2026-03. El número de operación es el que asigna la web, como permite CP-04."
+      ],
+      "archivos": [
+        "F2_1_montos.png",
+        "F2_2_confirmado.png"
+      ],
+      "errores": []
+    },
+    {
+      "fila": "En conjunto: el registro guarda el pago de F2",
+      "resultado": "PASSED",
+      "estado_playwright": "passed",
+      "inicio": "2026-12-16T00:41:56.743",
+      "duracion_ms": 10,
+      "comprobaciones": [
+        {
+          "comprobacion": "Registros de pago",
+          "esperado": "1",
+          "obtenido": "1",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Usuario",
+          "esperado": "adanna.prueba@example.com",
+          "obtenido": "adanna.prueba@example.com",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Número de operación",
+          "esperado": "0000000001",
+          "obtenido": "0000000001",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fecha y hora de Lima igual a la confirmación",
+          "esperado": "2026-12-16T00:41:56.671-05:00",
+          "obtenido": "2026-12-16T00:41:56.671-05:00",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "La hora es de Lima (UTC-5)",
+          "esperado": "true",
+          "obtenido": "true",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Resultado",
+          "esperado": "CONFIRMADO",
+          "obtenido": "CONFIRMADO",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "errores": []
+    }
+  ]
+}

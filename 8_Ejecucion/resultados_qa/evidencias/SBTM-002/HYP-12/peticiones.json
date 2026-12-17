@@ -1,0 +1,1261 @@
+{
+ "sesion": "SBTM-002",
+ "hipotesis": "HYP-12",
+ "titulo": "Pantalla de 360 px y letra grande",
+ "inicio": "2026-12-16T05:48:44.827Z",
+ "fin": "2026-12-16T05:49:02.402Z",
+ "observaciones": [
+  {
+   "hora": "00:48:46",
+   "que": "normal: consulta",
+   "obtenido": {
+    "pantalla": "consulta",
+    "ancho": 360,
+    "anchoContenido": 360,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:48:46",
+   "que": "normal: confirmación",
+   "obtenido": {
+    "pantalla": "confirmación",
+    "ancho": 360,
+    "anchoContenido": 360,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:48:46",
+   "que": "normal: texto de la confirmación",
+   "obtenido": "Confirma tu pago / Entidad / Luz Andina / Recibo / LUZ-0001 (2026-03) / Monto / S/ 90.00 / Comisión / S/ 1.50 / Total / S/ 91.50 / Saldo actual / S/ 5,000.00 / Saldo final / S/ 4,908.50 / Pagar S/ 91.50 / Volver"
+  },
+  {
+   "hora": "00:48:48",
+   "que": "normal: estado del pago",
+   "obtenido": {
+    "pantalla": "estado del pago",
+    "ancho": 360,
+    "anchoContenido": 360,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:48:48",
+   "que": "normal: historial",
+   "obtenido": {
+    "pantalla": "historial",
+    "ancho": 360,
+    "anchoContenido": 360,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 36
+   }
+  },
+  {
+   "hora": "00:48:49",
+   "que": "normal: texto del historial",
+   "obtenido": " / Limpiar / 0000000001 / Luz Andina / LUZ-0001 / S/ 90.00 / S/ 1.50 / 31/03/2026 15:00:00 / Confirmado / Ver / Constancia / Anterior / Página 1 de 1 / Siguiente"
+  },
+  {
+   "hora": "00:48:49",
+   "que": "normal: constancia descargada",
+   "obtenido": "constancia-0000000001.pdf"
+  },
+  {
+   "hora": "00:48:50",
+   "que": "letra_grande: consulta",
+   "obtenido": {
+    "pantalla": "consulta",
+    "ancho": 360,
+    "anchoContenido": 360,
+    "letraBase": "24px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:48:51",
+   "que": "letra_grande: confirmación",
+   "obtenido": {
+    "pantalla": "confirmación",
+    "ancho": 360,
+    "anchoContenido": 360,
+    "letraBase": "24px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:48:51",
+   "que": "letra_grande: texto de la confirmación",
+   "obtenido": "Confirma tu pago / Entidad / Luz Andina / Recibo / LUZ-0001 (2026-03) / Monto / S/ 90.00 / Comisión / S/ 1.50 / Total / S/ 91.50 / Saldo actual / S/ 5,000.00 / Saldo final / S/ 4,908.50 / Pagar S/ 91.50 / Volver"
+  },
+  {
+   "hora": "00:48:52",
+   "que": "letra_grande: estado del pago",
+   "obtenido": {
+    "pantalla": "estado del pago",
+    "ancho": 360,
+    "anchoContenido": 360,
+    "letraBase": "24px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:48:53",
+   "que": "letra_grande: historial",
+   "obtenido": {
+    "pantalla": "historial",
+    "ancho": 360,
+    "anchoContenido": 360,
+    "letraBase": "24px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:48:53",
+   "que": "letra_grande: texto del historial",
+   "obtenido": " / Limpiar / 0000000001 / Luz Andina / LUZ-0001 / S/ 90.00 / S/ 1.50 / 31/03/2026 15:00:00 / Confirmado / Ver / Constancia / Anterior / Página 1 de 1 / Siguiente"
+  },
+  {
+   "hora": "00:48:53",
+   "que": "letra_grande: constancia descargada",
+   "obtenido": "constancia-0000000001.pdf"
+  },
+  {
+   "hora": "00:48:55",
+   "que": "horizontal: consulta",
+   "obtenido": {
+    "pantalla": "consulta",
+    "ancho": 800,
+    "anchoContenido": 800,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:48:55",
+   "que": "horizontal: confirmación",
+   "obtenido": {
+    "pantalla": "confirmación",
+    "ancho": 800,
+    "anchoContenido": 800,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:48:55",
+   "que": "horizontal: texto de la confirmación",
+   "obtenido": "Confirma tu pago / Entidad / Luz Andina / Recibo / LUZ-0001 (2026-03) / Monto / S/ 90.00 / Comisión / S/ 1.50 / Total / S/ 91.50 / Saldo actual / S/ 5,000.00 / Saldo final / S/ 4,908.50 / Pagar S/ 91.50 / Volver"
+  },
+  {
+   "hora": "00:48:57",
+   "que": "horizontal: estado del pago",
+   "obtenido": {
+    "pantalla": "estado del pago",
+    "ancho": 800,
+    "anchoContenido": 800,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:48:58",
+   "que": "horizontal: historial",
+   "obtenido": {
+    "pantalla": "historial",
+    "ancho": 800,
+    "anchoContenido": 800,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 36
+   }
+  },
+  {
+   "hora": "00:48:58",
+   "que": "horizontal: texto del historial",
+   "obtenido": " / Limpiar / Operación\tEntidad\tRecibo\tMonto\tComisión\tFecha y hora\tEstado\tAcciones / 0000000001\tLuz Andina\tLUZ-0001\tS/ 90.00\tS/ 1.50\t31/03/2026 15:00:00\tConfirmado / Ver / Constancia / Anterior / Página 1 de 1 / Siguiente"
+  },
+  {
+   "hora": "00:48:58",
+   "que": "horizontal: constancia descargada",
+   "obtenido": "constancia-0000000001.pdf"
+  },
+  {
+   "hora": "00:48:59",
+   "que": "320: consulta",
+   "obtenido": {
+    "pantalla": "consulta",
+    "ancho": 320,
+    "anchoContenido": 320,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:49:00",
+   "que": "320: confirmación",
+   "obtenido": {
+    "pantalla": "confirmación",
+    "ancho": 320,
+    "anchoContenido": 320,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:49:00",
+   "que": "320: texto de la confirmación",
+   "obtenido": "Confirma tu pago / Entidad / Luz Andina / Recibo / LUZ-0001 (2026-03) / Monto / S/ 90.00 / Comisión / S/ 1.50 / Total / S/ 91.50 / Saldo actual / S/ 5,000.00 / Saldo final / S/ 4,908.50 / Pagar S/ 91.50 / Volver"
+  },
+  {
+   "hora": "00:49:01",
+   "que": "320: estado del pago",
+   "obtenido": {
+    "pantalla": "estado del pago",
+    "ancho": 320,
+    "anchoContenido": 320,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 44
+   }
+  },
+  {
+   "hora": "00:49:02",
+   "que": "320: historial",
+   "obtenido": {
+    "pantalla": "historial",
+    "ancho": 320,
+    "anchoContenido": 320,
+    "letraBase": "16px",
+    "horizontal": false,
+    "fuera": [],
+    "cortados": [],
+    "zonasConDesplazamiento": [],
+    "altoMinimoBoton": 36
+   }
+  },
+  {
+   "hora": "00:49:02",
+   "que": "320: texto del historial",
+   "obtenido": " / Limpiar / 0000000001 / Luz Andina / LUZ-0001 / S/ 90.00 / S/ 1.50 / 31/03/2026 15:00:00 / Confirmado / Ver / Constancia / Anterior / Página 1 de 1 / Siguiente"
+  },
+  {
+   "hora": "00:49:02",
+   "que": "320: constancia descargada",
+   "obtenido": "constancia-0000000001.pdf"
+  }
+ ],
+ "notas": [
+  {
+   "hora": "00:48:49",
+   "texto": "Letra grande: se abrió Chrome con tamaño de letra 24 en lugar de 16, que es lo que hace el ajuste \"Muy grande\" del navegador."
+  }
+ ],
+ "peticiones": [
+  {
+   "hora": "2026-12-16T05:48:44.827Z",
+   "origen": "herramienta de QA",
+   "metodo": "POST",
+   "ruta": "/qa/reiniciar",
+   "cuerpo": {
+    "fechaHora": "2026-03-31T15:00:00",
+    "congelado": true
+   },
+   "http": 200,
+   "ms": 6,
+   "respuesta": {
+    "fechaHora": "2026-03-31T15:00:00.000-05:00",
+    "congelado": true,
+    "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:45.079Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:45.160Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades",
+   "http": 200,
+   "respuesta": {
+    "entidades": [
+     {
+      "codigo": "LUZ",
+      "nombre": "Luz Andina",
+      "digitos": 8
+     },
+     {
+      "codigo": "AGU",
+      "nombre": "Aguas del Valle",
+      "digitos": 8
+     },
+     {
+      "codigo": "EDU",
+      "nombre": "Instituto Amaru",
+      "digitos": 8
+     },
+     {
+      "codigo": "INT",
+      "nombre": "RedNube",
+      "digitos": 10
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:45.160Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:45.630Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678901",
+   "http": 200,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678901",
+    "titular": "Rosa M.",
+    "recibos": [
+     {
+      "numero": "LUZ-0001",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 90,
+      "pagable": true,
+      "mensaje": null
+     },
+     {
+      "numero": "LUZ-0002",
+      "periodo": "2026-04",
+      "vencimiento": "2026-05-15",
+      "monto": 80,
+      "pagable": true,
+      "mensaje": null
+     },
+     {
+      "numero": "LUZ-0003",
+      "periodo": "2026-05",
+      "vencimiento": "2026-06-15",
+      "monto": 75,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:46.392Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:46.906Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/pagos",
+   "clave": "3af4236e-aba6-4a0c-8f03-6c7da325f8a7",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "numeroRecibo": "LUZ-0001",
+    "monto": 90
+   },
+   "http": 201,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "1f4f4219-7a71-4ba0-a44f-24e71f5ffb77",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0001",
+     "periodo": "2026-03",
+     "monto": 90,
+     "comision": 1.5,
+     "total": 91.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:47.920Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/1f4f4219-7a71-4ba0-a44f-24e71f5ffb77",
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "1f4f4219-7a71-4ba0-a44f-24e71f5ffb77",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0001",
+     "periodo": "2026-03",
+     "monto": 90,
+     "comision": 1.5,
+     "total": 91.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:48.329Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos?entidad=&desde=&hasta=&pagina=1",
+   "http": 200,
+   "respuesta": {
+    "pagina": 1,
+    "totalPaginas": 1,
+    "totalPagos": 1,
+    "pagos": [
+     {
+      "id": "1f4f4219-7a71-4ba0-a44f-24e71f5ffb77",
+      "numeroOperacion": "0000000001",
+      "entidad": "LUZ",
+      "entidadNombre": "Luz Andina",
+      "numeroRecibo": "LUZ-0001",
+      "periodo": "2026-03",
+      "monto": 90,
+      "comision": 1.5,
+      "total": 91.5,
+      "estado": "CONFIRMADO",
+      "esperaCodigo": false,
+      "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+      "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+      "fechaAnulacion": null,
+      "tieneConstancia": true
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:49.198Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/1f4f4219-7a71-4ba0-a44f-24e71f5ffb77/constancia",
+   "http": 200,
+   "respuesta": "(PDF)"
+  },
+  {
+   "hora": "2026-12-16T05:48:49.207Z",
+   "origen": "herramienta de QA",
+   "metodo": "POST",
+   "ruta": "/qa/reiniciar",
+   "cuerpo": {
+    "fechaHora": "2026-03-31T15:00:00",
+    "congelado": true
+   },
+   "http": 200,
+   "ms": 8,
+   "respuesta": {
+    "fechaHora": "2026-03-31T15:00:00.000-05:00",
+    "congelado": true,
+    "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:49.780Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:49.831Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades",
+   "http": 200,
+   "respuesta": {
+    "entidades": [
+     {
+      "codigo": "LUZ",
+      "nombre": "Luz Andina",
+      "digitos": 8
+     },
+     {
+      "codigo": "AGU",
+      "nombre": "Aguas del Valle",
+      "digitos": 8
+     },
+     {
+      "codigo": "EDU",
+      "nombre": "Instituto Amaru",
+      "digitos": 8
+     },
+     {
+      "codigo": "INT",
+      "nombre": "RedNube",
+      "digitos": 10
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:49.831Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:50.321Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678901",
+   "http": 200,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678901",
+    "titular": "Rosa M.",
+    "recibos": [
+     {
+      "numero": "LUZ-0001",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 90,
+      "pagable": true,
+      "mensaje": null
+     },
+     {
+      "numero": "LUZ-0002",
+      "periodo": "2026-04",
+      "vencimiento": "2026-05-15",
+      "monto": 80,
+      "pagable": true,
+      "mensaje": null
+     },
+     {
+      "numero": "LUZ-0003",
+      "periodo": "2026-05",
+      "vencimiento": "2026-06-15",
+      "monto": 75,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:51.057Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:51.567Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/pagos",
+   "clave": "b9773ea7-a5a1-4da7-970a-5f9364bbf3ce",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "numeroRecibo": "LUZ-0001",
+    "monto": 90
+   },
+   "http": 201,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "0690aa09-5eb9-4e95-9128-e2d3d959c3f1",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0001",
+     "periodo": "2026-03",
+     "monto": 90,
+     "comision": 1.5,
+     "total": 91.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:52.606Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/0690aa09-5eb9-4e95-9128-e2d3d959c3f1",
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "0690aa09-5eb9-4e95-9128-e2d3d959c3f1",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0001",
+     "periodo": "2026-03",
+     "monto": 90,
+     "comision": 1.5,
+     "total": 91.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:53.027Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos?entidad=&desde=&hasta=&pagina=1",
+   "http": 200,
+   "respuesta": {
+    "pagina": 1,
+    "totalPaginas": 1,
+    "totalPagos": 1,
+    "pagos": [
+     {
+      "id": "0690aa09-5eb9-4e95-9128-e2d3d959c3f1",
+      "numeroOperacion": "0000000001",
+      "entidad": "LUZ",
+      "entidadNombre": "Luz Andina",
+      "numeroRecibo": "LUZ-0001",
+      "periodo": "2026-03",
+      "monto": 90,
+      "comision": 1.5,
+      "total": 91.5,
+      "estado": "CONFIRMADO",
+      "esperaCodigo": false,
+      "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+      "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+      "fechaAnulacion": null,
+      "tieneConstancia": true
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:53.837Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/0690aa09-5eb9-4e95-9128-e2d3d959c3f1/constancia",
+   "http": 200,
+   "respuesta": "(PDF)"
+  },
+  {
+   "hora": "2026-12-16T05:48:53.843Z",
+   "origen": "herramienta de QA",
+   "metodo": "POST",
+   "ruta": "/qa/reiniciar",
+   "cuerpo": {
+    "fechaHora": "2026-03-31T15:00:00",
+    "congelado": true
+   },
+   "http": 200,
+   "ms": 11,
+   "respuesta": {
+    "fechaHora": "2026-03-31T15:00:00.000-05:00",
+    "congelado": true,
+    "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:54.091Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:54.158Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades",
+   "http": 200,
+   "respuesta": {
+    "entidades": [
+     {
+      "codigo": "LUZ",
+      "nombre": "Luz Andina",
+      "digitos": 8
+     },
+     {
+      "codigo": "AGU",
+      "nombre": "Aguas del Valle",
+      "digitos": 8
+     },
+     {
+      "codigo": "EDU",
+      "nombre": "Instituto Amaru",
+      "digitos": 8
+     },
+     {
+      "codigo": "INT",
+      "nombre": "RedNube",
+      "digitos": 10
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:54.158Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:54.632Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678901",
+   "http": 200,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678901",
+    "titular": "Rosa M.",
+    "recibos": [
+     {
+      "numero": "LUZ-0001",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 90,
+      "pagable": true,
+      "mensaje": null
+     },
+     {
+      "numero": "LUZ-0002",
+      "periodo": "2026-04",
+      "vencimiento": "2026-05-15",
+      "monto": 80,
+      "pagable": true,
+      "mensaje": null
+     },
+     {
+      "numero": "LUZ-0003",
+      "periodo": "2026-05",
+      "vencimiento": "2026-06-15",
+      "monto": 75,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:55.432Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:55.985Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/pagos",
+   "clave": "931e31f6-7498-4b45-8734-ac697dc9f20a",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "numeroRecibo": "LUZ-0001",
+    "monto": 90
+   },
+   "http": 201,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "56f9fcd0-4cf5-4d3b-b6f9-2d21d182b207",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0001",
+     "periodo": "2026-03",
+     "monto": 90,
+     "comision": 1.5,
+     "total": 91.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:57.010Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/56f9fcd0-4cf5-4d3b-b6f9-2d21d182b207",
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "56f9fcd0-4cf5-4d3b-b6f9-2d21d182b207",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0001",
+     "periodo": "2026-03",
+     "monto": 90,
+     "comision": 1.5,
+     "total": 91.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:57.454Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos?entidad=&desde=&hasta=&pagina=1",
+   "http": 200,
+   "respuesta": {
+    "pagina": 1,
+    "totalPaginas": 1,
+    "totalPagos": 1,
+    "pagos": [
+     {
+      "id": "56f9fcd0-4cf5-4d3b-b6f9-2d21d182b207",
+      "numeroOperacion": "0000000001",
+      "entidad": "LUZ",
+      "entidadNombre": "Luz Andina",
+      "numeroRecibo": "LUZ-0001",
+      "periodo": "2026-03",
+      "monto": 90,
+      "comision": 1.5,
+      "total": 91.5,
+      "estado": "CONFIRMADO",
+      "esperaCodigo": false,
+      "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+      "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+      "fechaAnulacion": null,
+      "tieneConstancia": true
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:58.239Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/56f9fcd0-4cf5-4d3b-b6f9-2d21d182b207/constancia",
+   "http": 200,
+   "respuesta": "(PDF)"
+  },
+  {
+   "hora": "2026-12-16T05:48:58.246Z",
+   "origen": "herramienta de QA",
+   "metodo": "POST",
+   "ruta": "/qa/reiniciar",
+   "cuerpo": {
+    "fechaHora": "2026-03-31T15:00:00",
+    "congelado": true
+   },
+   "http": 200,
+   "ms": 6,
+   "respuesta": {
+    "fechaHora": "2026-03-31T15:00:00.000-05:00",
+    "congelado": true,
+    "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:58.459Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:58.492Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:58.492Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades",
+   "http": 200,
+   "respuesta": {
+    "entidades": [
+     {
+      "codigo": "LUZ",
+      "nombre": "Luz Andina",
+      "digitos": 8
+     },
+     {
+      "codigo": "AGU",
+      "nombre": "Aguas del Valle",
+      "digitos": 8
+     },
+     {
+      "codigo": "EDU",
+      "nombre": "Instituto Amaru",
+      "digitos": 8
+     },
+     {
+      "codigo": "INT",
+      "nombre": "RedNube",
+      "digitos": 10
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:59.014Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678901",
+   "http": 200,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678901",
+    "titular": "Rosa M.",
+    "recibos": [
+     {
+      "numero": "LUZ-0001",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 90,
+      "pagable": true,
+      "mensaje": null
+     },
+     {
+      "numero": "LUZ-0002",
+      "periodo": "2026-04",
+      "vencimiento": "2026-05-15",
+      "monto": 80,
+      "pagable": true,
+      "mensaje": null
+     },
+     {
+      "numero": "LUZ-0003",
+      "periodo": "2026-05",
+      "vencimiento": "2026-06-15",
+      "monto": 75,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:59.734Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:00.214Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/pagos",
+   "clave": "f61e176b-11da-42cf-85b4-35a02257b2bf",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "numeroRecibo": "LUZ-0001",
+    "monto": 90
+   },
+   "http": 201,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "976fc022-b8a9-4387-86a0-99688d7634f6",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0001",
+     "periodo": "2026-03",
+     "monto": 90,
+     "comision": 1.5,
+     "total": 91.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:01.242Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/976fc022-b8a9-4387-86a0-99688d7634f6",
+   "http": 200,
+   "respuesta": {
+    "mensaje": "Pago confirmado. Número de operación: 0000000001.",
+    "pago": {
+     "id": "976fc022-b8a9-4387-86a0-99688d7634f6",
+     "numeroOperacion": "0000000001",
+     "entidad": "LUZ",
+     "entidadNombre": "Luz Andina",
+     "numeroRecibo": "LUZ-0001",
+     "periodo": "2026-03",
+     "monto": 90,
+     "comision": 1.5,
+     "total": 91.5,
+     "estado": "CONFIRMADO",
+     "esperaCodigo": false,
+     "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+     "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+     "fechaAnulacion": null,
+     "tieneConstancia": true
+    }
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:01.642Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos?entidad=&desde=&hasta=&pagina=1",
+   "http": 200,
+   "respuesta": {
+    "pagina": 1,
+    "totalPaginas": 1,
+    "totalPagos": 1,
+    "pagos": [
+     {
+      "id": "976fc022-b8a9-4387-86a0-99688d7634f6",
+      "numeroOperacion": "0000000001",
+      "entidad": "LUZ",
+      "entidadNombre": "Luz Andina",
+      "numeroRecibo": "LUZ-0001",
+      "periodo": "2026-03",
+      "monto": 90,
+      "comision": 1.5,
+      "total": 91.5,
+      "estado": "CONFIRMADO",
+      "esperaCodigo": false,
+      "fechaInicio": "2026-03-31T15:00:00.000-05:00",
+      "fechaConfirmacion": "2026-03-31T15:00:00.000-05:00",
+      "fechaAnulacion": null,
+      "tieneConstancia": true
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:49:02.396Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/pagos/976fc022-b8a9-4387-86a0-99688d7634f6/constancia",
+   "http": 200,
+   "respuesta": "(PDF)"
+  }
+ ]
+}

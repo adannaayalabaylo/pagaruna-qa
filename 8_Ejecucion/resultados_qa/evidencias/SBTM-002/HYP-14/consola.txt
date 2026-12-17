@@ -1,0 +1,43 @@
+[00:49:17.140] === HYP-14: Un tercero bloquea la cuenta
+[00:49:17.140] FASE preparar
+[00:49:17.140] FASE preparar
+[00:49:17.147] POST /qa/reiniciar {"fechaHora":"2026-03-31T15:00:00","congelado":true} -> 200 {"fechaHora":"2026-03-31T15:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:49:17.429] NAVEGADOR POST /api/v1/sesiones  -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:49:17.448] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:49:17.449] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:49:17.887] FASE probar
+[00:49:18.229] NAVEGADOR POST /api/v1/sesiones  -> 401 {"mensaje":"Correo o contraseña incorrectos."}
+[00:49:18.827] NAVEGADOR POST /api/v1/sesiones  -> 401 {"mensaje":"Correo o contraseña incorrectos."}
+[00:49:19.455] NAVEGADOR POST /api/v1/sesiones  -> 401 {"mensaje":"Correo o contraseña incorrectos."}
+[00:49:20.041] NAVEGADOR POST /api/v1/sesiones  -> 401 {"mensaje":"Correo o contraseña incorrectos."}
+[00:49:20.659] NAVEGADOR POST /api/v1/sesiones  -> 401 {"mensaje":"Correo o contraseña incorrectos."}
+[00:49:21.107] OBSERVADO 5 ingresos con contraseña incorrecta: [[401,"Correo o contraseña incorrectos."],[401,"Correo o contraseña incorrectos."],[401,"Correo o contraseña incorrectos."],[401,"Correo o contraseña incorrectos."],[401,"Correo o contraseña incorrectos."]]
+[00:49:21.141] CAPTURA 1_tercero.png
+[00:49:21.398] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678902  -> 200 {"entidad":"LUZ","cliente":"45678902","titular":"Rosa Ñ.","recibos":[{"numero":"LUZ-0004","periodo":"2026-04","vencimiento":"2026-05-15","monto":120,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:49:21.815] CAPTURA 2_sesion_de_adanna.png
+[00:49:21.817] OBSERVADO Adanna sigue consultando:  / Recibos de Rosa Ñ. / LUZ-0004 / Periodo 2026-04 · Vence 15/05/2026 / S/ 120.00 / Pagar
+[00:49:21.925] NAVEGADOR POST /api/v1/sesiones  -> 423 {"mensaje":"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."}
+[00:49:22.404] OBSERVADO Ingreso nuevo con la contraseña correcta: [423,"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."]
+[00:49:22.444] CAPTURA 3_ingreso_correcto_bloqueado.png
+[00:49:22.444] FASE investigar
+[00:49:22.473] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:49:23.518] NAVEGADOR POST /api/v1/pagos [clave 43241301-881f-4085-b5fc-8cb58e9c1f4c] -> 201 {"mensaje":"Pago confirmado. Número de operación: 0000000001.","pago":{"id":"d276ebe5-d14f-4de9-8bc0-f25a8a6aa20a","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0004","periodo":"2026-04","monto":120,"
+[00:49:23.524] NAVEGADOR GET /api/v1/pagos/d276ebe5-d14f-4de9-8bc0-f25a8a6aa20a  -> 200 {"mensaje":"Pago confirmado. Número de operación: 0000000001.","pago":{"id":"d276ebe5-d14f-4de9-8bc0-f25a8a6aa20a","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0004","periodo":"2026-04","monto":120,"
+[00:49:23.839] OBSERVADO Variante: Adanna paga con la cuenta bloqueada: Estado de tu pago / Pago confirmado. Número de operación: 0000000001. / Estado /
+[00:49:23.847] GET /qa/correos?para=adanna.prueba@example.com  -> 200 {"correos":[{"fechaHora":"2026-03-31T15:00:00.000-05:00","para":"adanna.prueba@example.com","asunto":"Tu pago está confirmado","texto":"Operación 0000000001. Estado: CONFIRMADO.","numeroOperacion":"0000000001"}]}
+[00:49:23.847] OBSERVADO Correos de aviso a Adanna: ["Tu pago está confirmado"]
+[00:49:23.867] NAVEGADOR DELETE /api/v1/sesiones/actual  -> 200 {"mensaje":"Sesión cerrada."}
+[00:49:24.400] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 423 {"mensaje":"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."}
+[00:49:24.400] OBSERVADO Variante: Adanna cierra sesión y quiere volver: [423,"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."]
+[00:49:24.407] POST /qa/reloj {"avanzar":{"minutos":14,"segundos":59}} -> 200 {"fechaHora":"2026-03-31T15:14:59.000-05:00","congelado":true}
+[00:49:24.446] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 423 {"mensaje":"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."}
+[00:49:24.451] POST /qa/reloj {"avanzar":{"minutos":0,"segundos":1}} -> 200 {"fechaHora":"2026-03-31T15:15:00.000-05:00","congelado":true}
+[00:49:24.492] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:49:24.493] OBSERVADO Variante: a los 14:59 y a los 15:00 del bloqueo: [423,200]
+[00:49:24.529] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 401 {"mensaje":"Correo o contraseña incorrectos."}
+[00:49:24.566] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 401 {"mensaje":"Correo o contraseña incorrectos."}
+[00:49:24.602] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 401 {"mensaje":"Correo o contraseña incorrectos."}
+[00:49:24.636] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 401 {"mensaje":"Correo o contraseña incorrectos."}
+[00:49:24.673] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 401 {"mensaje":"Correo o contraseña incorrectos."}
+[00:49:24.712] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 423 {"mensaje":"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."}
+[00:49:24.712] OBSERVADO Variante: el tercero la bloquea otra vez al terminar: [423,"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."]

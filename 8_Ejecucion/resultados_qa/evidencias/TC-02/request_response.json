@@ -1,0 +1,3040 @@
+{
+  "caso": "TC-02",
+  "titulo": "Bloquear la cuenta al quinto fallo y desbloquearla a los 15:00 minutos exactos",
+  "historia": "HU-01",
+  "prioridad": "P2",
+  "riesgos": "R-09",
+  "ambiente": "http://localhost:8080/",
+  "inicio": "2026-12-16T00:27:39.820966500-05:00",
+  "duracion_ms": 1383,
+  "resultado": "PASSED",
+  "sustituciones": [],
+  "filas": [
+    {
+      "fila": "F1",
+      "esperado": "Cuarto fallo: HTTP 401 y \"Correo o contraseña incorrectos.\" La cuenta no se bloquea",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 110,
+      "comprobaciones": [
+        {
+          "comprobacion": "Fallo previo 1: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 2: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 3: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Correo o contraseña incorrectos.",
+          "obtenido": "Correo o contraseña incorrectos.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Cuenta bloqueada",
+          "esperado": "no",
+          "obtenido": "no",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallos contados",
+          "esperado": "4",
+          "obtenido": "4",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:27:39.820966500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:39.824951700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:39.827951400-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 23,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 1, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:39.851521100-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 2, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:39.876580200-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 3, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:39.900549800-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Intento que se mide, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:39.925979700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T10:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "fallos": 4,
+                  "bloqueadoHasta": null
+                }
+              ]
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        }
+      ]
+    },
+    {
+      "fila": "F2",
+      "esperado": "Quinto fallo: HTTP 401 y \"Correo o contraseña incorrectos.\" La cuenta queda bloqueada",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 137,
+      "comprobaciones": [
+        {
+          "comprobacion": "Fallo previo 1: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 2: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 3: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 4: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Correo o contraseña incorrectos.",
+          "obtenido": "Correo o contraseña incorrectos.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Bloqueada hasta",
+          "esperado": "2026-03-31T10:15:00.000-05:00",
+          "obtenido": "2026-03-31T10:15:00.000-05:00",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:27:39.930999600-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:39.933977300-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:39.936980400-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 1, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:39.962204200-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 2, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:39.988207900-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 3, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.013217200-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 4, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.038233400-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Intento que se mide, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.063743900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T10:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "fallos": 5,
+                  "bloqueadoHasta": "2026-03-31T10:15:00.000-05:00"
+                }
+              ]
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        }
+      ]
+    },
+    {
+      "fila": "F3",
+      "esperado": "Sexto intento: HTTP 423 y \"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.\"",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 161,
+      "comprobaciones": [
+        {
+          "comprobacion": "Fallo previo 1: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 2: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 3: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 4: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 5: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "423",
+          "obtenido": "423",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.",
+          "obtenido": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:27:40.067748500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.071744-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.074745900-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 1, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.100763400-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 2, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.124745200-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 3, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.150330400-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 4, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.175267500-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 5, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.199268300-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 423,
+            "cuerpo": {
+              "mensaje": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+            }
+          },
+          "descripcion": "Intento que se mide, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.224216400-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T10:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "fallos": 5,
+                  "bloqueadoHasta": "2026-03-31T10:15:00.000-05:00"
+                }
+              ]
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        }
+      ]
+    },
+    {
+      "fila": "F4",
+      "esperado": "Correo que no existe, quinto fallo: HTTP 401 y \"Correo o contraseña incorrectos.\"",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 132,
+      "comprobaciones": [
+        {
+          "comprobacion": "Fallo previo 1: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 2: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 3: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 4: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Correo o contraseña incorrectos.",
+          "obtenido": "Correo o contraseña incorrectos.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Respuesta igual a la de F2, con un correo que existe",
+          "esperado": "401{\"mensaje\":\"Correo o contraseña incorrectos.\"}",
+          "obtenido": "401{\"mensaje\":\"Correo o contraseña incorrectos.\"}",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:27:40.228220300-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.230216700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.233254600-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 23,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 1, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.256829200-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 2, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.280829300-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 3, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.306629800-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 4, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.330629100-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Intento que se mide, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.356153100-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T10:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": [
+                {
+                  "correo": "nadie@example.com",
+                  "fallos": 5,
+                  "bloqueadoHasta": "2026-03-31T10:15:00.000-05:00"
+                }
+              ]
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        }
+      ]
+    },
+    {
+      "fila": "F5",
+      "esperado": "Correo que no existe, sexto intento: HTTP 423 y \"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.\"",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 169,
+      "comprobaciones": [
+        {
+          "comprobacion": "Fallo previo 1: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 2: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 3: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 4: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 5: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "423",
+          "obtenido": "423",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.",
+          "obtenido": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Respuesta igual a la de F3, con un correo que existe",
+          "esperado": "423{\"mensaje\":\"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.\"}",
+          "obtenido": "423{\"mensaje\":\"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.\"}",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:27:40.360154700-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.363152800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.367151700-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 26,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 1, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.392749300-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 2, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.417749500-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 23,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 3, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.441781-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 4, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.466347800-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 27,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 5, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.494352-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "nadie@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 29,
+          "respuesta": {
+            "http": 423,
+            "cuerpo": {
+              "mensaje": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+            }
+          },
+          "descripcion": "Intento que se mide, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.524348400-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T10:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": [
+                {
+                  "correo": "nadie@example.com",
+                  "fallos": 5,
+                  "bloqueadoHasta": "2026-03-31T10:15:00.000-05:00"
+                }
+              ]
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        }
+      ]
+    },
+    {
+      "fila": "F6",
+      "esperado": "4 fallos previos y contraseña correcta: HTTP 200. La cuenta de fallos vuelve a 0",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 138,
+      "comprobaciones": [
+        {
+          "comprobacion": "Fallo previo 1: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 2: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 3: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 4: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "200",
+          "obtenido": "200",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallos contados",
+          "esperado": "0",
+          "obtenido": "0",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:27:40.529347800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.533347800-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.536353100-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 26,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 1, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.563482600-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 2, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.588025300-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 3, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.613589500-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 4, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.639154500-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Adanna Prueba"
+            }
+          },
+          "descripcion": "Intento con la contraseña correcta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.663704200-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "GET",
+            "ruta": "/qa/estado",
+            "cabeceras": {},
+            "cuerpo": null
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "ambiente": "QA",
+              "reloj": {
+                "fechaHora": "2026-03-31T10:00:00.000-05:00",
+                "congelado": true
+              },
+              "entidades": [
+                {
+                  "codigo": "LUZ",
+                  "nombre": "Luz Andina",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "AGU",
+                  "nombre": "Aguas del Valle",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "EDU",
+                  "nombre": "Instituto Amaru",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                },
+                {
+                  "codigo": "INT",
+                  "nombre": "RedNube",
+                  "consulta": {
+                    "respuesta": "NORMAL",
+                    "demoraSegundos": 0.200,
+                    "llamadas": 0
+                  },
+                  "pago": {
+                    "respuesta": "CONFIRMA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  },
+                  "anulacion": {
+                    "respuesta": "ACEPTA",
+                    "demoraSegundos": 1.000,
+                    "llamadas": 0
+                  }
+                }
+              ],
+              "codigoFijo": "***",
+              "usuarios": [
+                {
+                  "correo": "adanna.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "luis.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 5000.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "sofia.prueba@example.com",
+                  "rol": "CLIENTE",
+                  "saldo": 500.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                },
+                {
+                  "correo": "supervisor2.prueba@example.com",
+                  "rol": "SUPERVISOR",
+                  "saldo": 0.00,
+                  "limiteUsadoPorDia": {},
+                  "pagos": 0
+                }
+              ],
+              "intentosFallidos": []
+            }
+          },
+          "nota": "Respuesta recortada: solo reloj, entidades, intentos fallidos y usuarios del caso."
+        }
+      ]
+    },
+    {
+      "fila": "F7",
+      "esperado": "Bloqueada hace 14:59, contraseña correcta: HTTP 423 y \"Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.\"",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 174,
+      "comprobaciones": [
+        {
+          "comprobacion": "Fallo previo 1: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 2: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 3: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 4: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 5: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "423",
+          "obtenido": "423",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Mensaje",
+          "esperado": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.",
+          "obtenido": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:27:40.667705300-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.670713400-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.672706300-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 1, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.697705700-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 2, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.723800300-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 3, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.748710-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 28,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 4, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.777230800-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 27,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 5, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.805767200-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reloj",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "avanzar": {
+                "minutos": 14,
+                "segundos": 59
+              }
+            }
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:14:59.000-05:00",
+              "congelado": true
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.810232200-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 30,
+          "respuesta": {
+            "http": 423,
+            "cuerpo": {
+              "mensaje": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+            }
+          },
+          "descripcion": "Intento con la contraseña correcta"
+        }
+      ]
+    },
+    {
+      "fila": "F8",
+      "esperado": "Bloqueada hace 15:00, con un intento extra en el minuto 08:00, contraseña correcta: HTTP 200",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 204,
+      "comprobaciones": [
+        {
+          "comprobacion": "Fallo previo 1: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 2: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 3: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 4: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 5: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Intento extra en el minuto 08:00: HTTP",
+          "esperado": "423",
+          "obtenido": "423",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "200",
+          "obtenido": "200",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Se creó la sesión",
+          "esperado": "sí",
+          "obtenido": "sí",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:27:40.841235100-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.845267900-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 4,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.849236600-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 28,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 1, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.878435800-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 29,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 2, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.907438800-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 27,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 3, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.935439100-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 4, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.961010-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 5, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:40.986010500-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reloj",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "avanzar": {
+                "minutos": 8,
+                "segundos": 0
+              }
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:08:00.000-05:00",
+              "congelado": true
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:40.990038400-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 423,
+            "cuerpo": {
+              "mensaje": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo."
+            }
+          },
+          "descripcion": "Intento extra, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:41.016011400-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reloj",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "avanzar": {
+                "minutos": 7,
+                "segundos": 0
+              }
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:15:00.000-05:00",
+              "congelado": true
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:41.019011500-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 27,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Adanna Prueba"
+            }
+          },
+          "descripcion": "Intento con la contraseña correcta"
+        }
+      ]
+    },
+    {
+      "fila": "F9",
+      "esperado": "Bloqueada hace 15:01, contraseña correcta: HTTP 200",
+      "veredicto": "PASSED",
+      "motivo_bloqueo": null,
+      "duracion_ms": 158,
+      "comprobaciones": [
+        {
+          "comprobacion": "Fallo previo 1: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 2: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 3: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 4: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Fallo previo 5: HTTP",
+          "esperado": "401",
+          "obtenido": "401",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "HTTP",
+          "esperado": "200",
+          "obtenido": "200",
+          "resultado": "OK"
+        },
+        {
+          "comprobacion": "Se creó la sesión",
+          "esperado": "sí",
+          "obtenido": "sí",
+          "resultado": "OK"
+        }
+      ],
+      "notas": [],
+      "archivos": [],
+      "pasos": [
+        {
+          "hora": "2026-12-16T00:27:41.045788300-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reiniciar",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00",
+              "congelado": true
+            }
+          },
+          "duracion_ms": 3,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:00:00.000-05:00",
+              "congelado": true,
+              "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:41.048820200-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/codigo-verificacion",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "codigo": "***"
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "mensaje": "Los próximos pagos usarán el código indicado."
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:41.051341500-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 1, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:41.076339-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 2, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:41.101338100-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 3, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:41.126339300-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 4, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:41.151369600-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 25,
+          "respuesta": {
+            "http": 401,
+            "cuerpo": {
+              "mensaje": "Correo o contraseña incorrectos."
+            }
+          },
+          "descripcion": "Fallo previo 5, con contraseña incorrecta"
+        },
+        {
+          "hora": "2026-12-16T00:27:41.176370100-05:00",
+          "quien": "herramienta de QA",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/qa/reloj",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "avanzar": {
+                "minutos": 15,
+                "segundos": 1
+              }
+            }
+          },
+          "duracion_ms": 2,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "fechaHora": "2026-03-31T10:15:01.000-05:00",
+              "congelado": true
+            }
+          }
+        },
+        {
+          "hora": "2026-12-16T00:27:41.179371500-05:00",
+          "quien": "sin sesión",
+          "peticion": {
+            "metodo": "POST",
+            "ruta": "/api/v1/sesiones",
+            "cabeceras": {
+              "Content-Type": "application/json"
+            },
+            "cuerpo": {
+              "correo": "adanna.prueba@example.com",
+              "contrasena": "***"
+            }
+          },
+          "duracion_ms": 24,
+          "respuesta": {
+            "http": 200,
+            "cuerpo": {
+              "token": "***",
+              "rol": "CLIENTE",
+              "nombre": "Adanna Prueba"
+            }
+          },
+          "descripcion": "Intento con la contraseña correcta"
+        }
+      ]
+    }
+  ]
+}

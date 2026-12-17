@@ -1,0 +1,830 @@
+{
+ "sesion": "SBTM-002",
+ "hipotesis": "HYP-10",
+ "titulo": "Nombres con apóstrofe y de empresas",
+ "inicio": "2026-12-16T05:48:24.474Z",
+ "fin": "2026-12-16T05:48:29.269Z",
+ "observaciones": [
+  {
+   "hora": "00:48:25",
+   "que": "Pantalla de 45678910 (se espera Luis O.)",
+   "obtenido": " / Recibos de Luis O. / LUZ-9010 / Periodo 2026-03 · Vence 15/04/2026 / S/ 100.00 / Pagar"
+  },
+  {
+   "hora": "00:48:26",
+   "que": "Respuesta de 45678910",
+   "obtenido": [
+    "Luis O.",
+    "trae O'Demo: false"
+   ]
+  },
+  {
+   "hora": "00:48:26",
+   "que": "Pantalla de 45678911 (se espera Bodega P.)",
+   "obtenido": " / Recibos de Bodega P. / LUZ-9011 / Periodo 2026-03 · Vence 15/04/2026 / S/ 100.00 / Pagar"
+  },
+  {
+   "hora": "00:48:27",
+   "que": "Respuesta de 45678911",
+   "obtenido": [
+    "Bodega P.",
+    "trae Prueba: false"
+   ]
+  },
+  {
+   "hora": "00:48:27",
+   "que": "Variante: nombre \"María José\", apellido \"Muestra Prueba\"",
+   "obtenido": "María M."
+  },
+  {
+   "hora": "00:48:27",
+   "que": "Variante: nombre \"Rosa\", apellido \"de la Muestra\"",
+   "obtenido": "Rosa D."
+  },
+  {
+   "hora": "00:48:28",
+   "que": "Variante: nombre \"Ñusta\", apellido \"Ávila\"",
+   "obtenido": "Ñusta Á."
+  },
+  {
+   "hora": "00:48:28",
+   "que": "Variante: nombre \"Bodega\", apellido \"Prueba S.A.C.\"",
+   "obtenido": "Bodega P."
+  },
+  {
+   "hora": "00:48:28",
+   "que": "Variante: nombre \"Rosa\", apellido \"\"",
+   "obtenido": "Rosa P."
+  },
+  {
+   "hora": "00:48:28",
+   "que": "Variante: nombre \"Rosa-María\", apellido \"Muestra\"",
+   "obtenido": "Rosa-María M."
+  },
+  {
+   "hora": "00:48:29",
+   "que": "Variante: nombre \"ROSA\", apellido \"muestra\"",
+   "obtenido": "ROSA M."
+  }
+ ],
+ "notas": [],
+ "peticiones": [
+  {
+   "hora": "2026-12-16T05:48:24.475Z",
+   "origen": "herramienta de QA",
+   "metodo": "POST",
+   "ruta": "/qa/reiniciar",
+   "cuerpo": {
+    "fechaHora": "2026-03-31T15:00:00",
+    "congelado": true
+   },
+   "http": 200,
+   "ms": 6,
+   "respuesta": {
+    "fechaHora": "2026-03-31T15:00:00.000-05:00",
+    "congelado": true,
+    "mensaje": "Datos y contadores reiniciados. Las sesiones se cerraron."
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:24.481Z",
+   "origen": "herramienta de QA",
+   "metodo": "PUT",
+   "ruta": "/qa/recibos",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "cliente": "45678910",
+    "numero": "LUZ-9010",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "titularNombre": "Luis",
+    "titularApellido": "O'Demo"
+   },
+   "http": 200,
+   "ms": 6,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678910",
+    "numero": "LUZ-9010",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "estado": "PENDIENTE",
+    "montoEnEntidad": 100,
+    "pagadoEnEntidad": false
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:24.487Z",
+   "origen": "herramienta de QA",
+   "metodo": "PUT",
+   "ruta": "/qa/recibos",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "cliente": "45678911",
+    "numero": "LUZ-9011",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "titularNombre": "Bodega",
+    "titularApellido": "Prueba"
+   },
+   "http": 200,
+   "ms": 5,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678911",
+    "numero": "LUZ-9011",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "estado": "PENDIENTE",
+    "montoEnEntidad": 100,
+    "pagadoEnEntidad": false
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:24.724Z",
+   "origen": "navegador",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:24.774Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades",
+   "http": 200,
+   "respuesta": {
+    "entidades": [
+     {
+      "codigo": "LUZ",
+      "nombre": "Luz Andina",
+      "digitos": 8
+     },
+     {
+      "codigo": "AGU",
+      "nombre": "Aguas del Valle",
+      "digitos": 8
+     },
+     {
+      "codigo": "EDU",
+      "nombre": "Instituto Amaru",
+      "digitos": 8
+     },
+     {
+      "codigo": "INT",
+      "nombre": "RedNube",
+      "digitos": 10
+     }
+    ]
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:24.774Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/cuenta",
+   "http": 200,
+   "respuesta": {
+    "correo": "adanna.prueba@example.com",
+    "nombre": "Adanna Prueba",
+    "rol": "CLIENTE",
+    "saldo": 5000,
+    "comision": 1.5,
+    "limiteDiario": 3000,
+    "limiteUsado": 0,
+    "limiteDisponible": 3000
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:25.274Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678910",
+   "http": 200,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678910",
+    "titular": "Luis O.",
+    "recibos": [
+     {
+      "numero": "LUZ-9010",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 100,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:25.942Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 71,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:26.013Z",
+   "origen": "directo",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678910",
+   "http": 200,
+   "ms": 221,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678910",
+    "titular": "Luis O.",
+    "recibos": [
+     {
+      "numero": "LUZ-9010",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 100,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:26.266Z",
+   "origen": "navegador",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678911",
+   "http": 200,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678911",
+    "titular": "Bodega P.",
+    "recibos": [
+     {
+      "numero": "LUZ-9011",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 100,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:26.926Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 66,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:26.992Z",
+   "origen": "directo",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678911",
+   "http": 200,
+   "ms": 219,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678911",
+    "titular": "Bodega P.",
+    "recibos": [
+     {
+      "numero": "LUZ-9011",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 100,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:27.211Z",
+   "origen": "herramienta de QA",
+   "metodo": "PUT",
+   "ruta": "/qa/recibos",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "cliente": "45678920",
+    "numero": "LUZ-9020",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "titularNombre": "María José",
+    "titularApellido": "Muestra Prueba"
+   },
+   "http": 200,
+   "ms": 9,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678920",
+    "numero": "LUZ-9020",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "estado": "PENDIENTE",
+    "montoEnEntidad": 100,
+    "pagadoEnEntidad": false
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:27.220Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 81,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:27.301Z",
+   "origen": "directo",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678920",
+   "http": 200,
+   "ms": 222,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678920",
+    "titular": "María M.",
+    "recibos": [
+     {
+      "numero": "LUZ-9020",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 100,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:27.524Z",
+   "origen": "herramienta de QA",
+   "metodo": "PUT",
+   "ruta": "/qa/recibos",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "cliente": "45678921",
+    "numero": "LUZ-9021",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "titularNombre": "Rosa",
+    "titularApellido": "de la Muestra"
+   },
+   "http": 200,
+   "ms": 11,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678921",
+    "numero": "LUZ-9021",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "estado": "PENDIENTE",
+    "montoEnEntidad": 100,
+    "pagadoEnEntidad": false
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:27.536Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 77,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:27.613Z",
+   "origen": "directo",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678921",
+   "http": 200,
+   "ms": 220,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678921",
+    "titular": "Rosa D.",
+    "recibos": [
+     {
+      "numero": "LUZ-9021",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 100,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:27.834Z",
+   "origen": "herramienta de QA",
+   "metodo": "PUT",
+   "ruta": "/qa/recibos",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "cliente": "45678922",
+    "numero": "LUZ-9022",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "titularNombre": "Ñusta",
+    "titularApellido": "Ávila"
+   },
+   "http": 200,
+   "ms": 8,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678922",
+    "numero": "LUZ-9022",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "estado": "PENDIENTE",
+    "montoEnEntidad": 100,
+    "pagadoEnEntidad": false
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:27.843Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 75,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:27.918Z",
+   "origen": "directo",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678922",
+   "http": 200,
+   "ms": 212,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678922",
+    "titular": "Ñusta Á.",
+    "recibos": [
+     {
+      "numero": "LUZ-9022",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 100,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:28.131Z",
+   "origen": "herramienta de QA",
+   "metodo": "PUT",
+   "ruta": "/qa/recibos",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "cliente": "45678923",
+    "numero": "LUZ-9023",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "titularNombre": "Bodega",
+    "titularApellido": "Prueba S.A.C."
+   },
+   "http": 200,
+   "ms": 7,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678923",
+    "numero": "LUZ-9023",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "estado": "PENDIENTE",
+    "montoEnEntidad": 100,
+    "pagadoEnEntidad": false
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:28.139Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 63,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:28.202Z",
+   "origen": "directo",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678923",
+   "http": 200,
+   "ms": 225,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678923",
+    "titular": "Bodega P.",
+    "recibos": [
+     {
+      "numero": "LUZ-9023",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 100,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:28.427Z",
+   "origen": "herramienta de QA",
+   "metodo": "PUT",
+   "ruta": "/qa/recibos",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "cliente": "45678924",
+    "numero": "LUZ-9024",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "titularNombre": "Rosa",
+    "titularApellido": ""
+   },
+   "http": 200,
+   "ms": 8,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678924",
+    "numero": "LUZ-9024",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "estado": "PENDIENTE",
+    "montoEnEntidad": 100,
+    "pagadoEnEntidad": false
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:28.435Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 62,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:28.497Z",
+   "origen": "directo",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678924",
+   "http": 200,
+   "ms": 219,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678924",
+    "titular": "Rosa P.",
+    "recibos": [
+     {
+      "numero": "LUZ-9024",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 100,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:28.716Z",
+   "origen": "herramienta de QA",
+   "metodo": "PUT",
+   "ruta": "/qa/recibos",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "cliente": "45678925",
+    "numero": "LUZ-9025",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "titularNombre": "Rosa-María",
+    "titularApellido": "Muestra"
+   },
+   "http": 200,
+   "ms": 8,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678925",
+    "numero": "LUZ-9025",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "estado": "PENDIENTE",
+    "montoEnEntidad": 100,
+    "pagadoEnEntidad": false
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:28.724Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 60,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:28.784Z",
+   "origen": "directo",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678925",
+   "http": 200,
+   "ms": 215,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678925",
+    "titular": "Rosa-María M.",
+    "recibos": [
+     {
+      "numero": "LUZ-9025",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 100,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:28.999Z",
+   "origen": "herramienta de QA",
+   "metodo": "PUT",
+   "ruta": "/qa/recibos",
+   "cuerpo": {
+    "entidad": "LUZ",
+    "cliente": "45678926",
+    "numero": "LUZ-9026",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "titularNombre": "ROSA",
+    "titularApellido": "muestra"
+   },
+   "http": 200,
+   "ms": 5,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678926",
+    "numero": "LUZ-9026",
+    "periodo": "2026-03",
+    "vencimiento": "2026-04-15",
+    "monto": 100,
+    "estado": "PENDIENTE",
+    "montoEnEntidad": 100,
+    "pagadoEnEntidad": false
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:29.004Z",
+   "origen": "directo",
+   "metodo": "POST",
+   "ruta": "/api/v1/sesiones",
+   "cuerpo": {
+    "correo": "adanna.prueba@example.com",
+    "contrasena": "***"
+   },
+   "http": 200,
+   "ms": 47,
+   "respuesta": {
+    "token": "***",
+    "rol": "CLIENTE",
+    "nombre": "Adanna Prueba"
+   }
+  },
+  {
+   "hora": "2026-12-16T05:48:29.051Z",
+   "origen": "directo",
+   "metodo": "GET",
+   "ruta": "/api/v1/entidades/LUZ/deudas?cliente=45678926",
+   "http": 200,
+   "ms": 218,
+   "respuesta": {
+    "entidad": "LUZ",
+    "cliente": "45678926",
+    "titular": "ROSA M.",
+    "recibos": [
+     {
+      "numero": "LUZ-9026",
+      "periodo": "2026-03",
+      "vencimiento": "2026-04-15",
+      "monto": 100,
+      "pagable": true,
+      "mensaje": null
+     }
+    ],
+    "avisos": []
+   }
+  }
+ ]
+}

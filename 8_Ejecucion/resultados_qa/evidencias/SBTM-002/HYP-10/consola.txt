@@ -1,0 +1,51 @@
+[00:48:24.474] === HYP-10: Nombres con apóstrofe y de empresas
+[00:48:24.474] FASE preparar
+[00:48:24.475] FASE preparar
+[00:48:24.481] POST /qa/reiniciar {"fechaHora":"2026-03-31T15:00:00","congelado":true} -> 200 {"fechaHora":"2026-03-31T15:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:48:24.487] PUT /qa/recibos {"entidad":"LUZ","cliente":"45678910","numero":"LUZ-9010","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"titularNombre":"Luis","titularApellido":"O'Demo"} -> 200 {"entidad":"LUZ","cliente":"45678910","numero":"LUZ-9010","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"estado":"PENDIENTE","montoEnEntidad":100,"pagadoEnEntidad":false}
+[00:48:24.492] PUT /qa/recibos {"entidad":"LUZ","cliente":"45678911","numero":"LUZ-9011","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"titularNombre":"Bodega","titularApellido":"Prueba"} -> 200 {"entidad":"LUZ","cliente":"45678911","numero":"LUZ-9011","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"estado":"PENDIENTE","montoEnEntidad":100,"pagadoEnEntidad":false}
+[00:48:24.779] NAVEGADOR POST /api/v1/sesiones  -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:24.797] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:48:24.797] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:48:25.237] FASE probar
+[00:48:25.501] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678910  -> 200 {"entidad":"LUZ","cliente":"45678910","titular":"Luis O.","recibos":[{"numero":"LUZ-9010","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:48:25.939] CAPTURA 1_45678910.png
+[00:48:25.942] OBSERVADO Pantalla de 45678910 (se espera Luis O.):  / Recibos de Luis O. / LUZ-9010 / Periodo 2026-03 · Vence 15/04/2026 / S/ 100.00 / Pagar
+[00:48:26.013] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:26.234] GET /api/v1/entidades/LUZ/deudas?cliente=45678910  -> 200 {"entidad":"LUZ","cliente":"45678910","titular":"Luis O.","recibos":[{"numero":"LUZ-9010","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:48:26.234] OBSERVADO Respuesta de 45678910: ["Luis O.","trae O'Demo: false"]
+[00:48:26.483] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678911  -> 200 {"entidad":"LUZ","cliente":"45678911","titular":"Bodega P.","recibos":[{"numero":"LUZ-9011","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:48:26.924] CAPTURA 1_45678911.png
+[00:48:26.926] OBSERVADO Pantalla de 45678911 (se espera Bodega P.):  / Recibos de Bodega P. / LUZ-9011 / Periodo 2026-03 · Vence 15/04/2026 / S/ 100.00 / Pagar
+[00:48:26.992] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:27.211] GET /api/v1/entidades/LUZ/deudas?cliente=45678911  -> 200 {"entidad":"LUZ","cliente":"45678911","titular":"Bodega P.","recibos":[{"numero":"LUZ-9011","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:48:27.211] OBSERVADO Respuesta de 45678911: ["Bodega P.","trae Prueba: false"]
+[00:48:27.211] FASE investigar
+[00:48:27.220] PUT /qa/recibos {"entidad":"LUZ","cliente":"45678920","numero":"LUZ-9020","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"titularNombre":"María José","titularApellido":"Muestra Prueba"} -> 200 {"entidad":"LUZ","cliente":"45678920","numero":"LUZ-9020","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"estado":"PENDIENTE","montoEnEntidad":100,"pagadoEnEntidad":false}
+[00:48:27.301] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:27.523] GET /api/v1/entidades/LUZ/deudas?cliente=45678920  -> 200 {"entidad":"LUZ","cliente":"45678920","titular":"María M.","recibos":[{"numero":"LUZ-9020","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:48:27.524] OBSERVADO Variante: nombre "María José", apellido "Muestra Prueba": María M.
+[00:48:27.535] PUT /qa/recibos {"entidad":"LUZ","cliente":"45678921","numero":"LUZ-9021","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"titularNombre":"Rosa","titularApellido":"de la Muestra"} -> 200 {"entidad":"LUZ","cliente":"45678921","numero":"LUZ-9021","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"estado":"PENDIENTE","montoEnEntidad":100,"pagadoEnEntidad":false}
+[00:48:27.613] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:27.834] GET /api/v1/entidades/LUZ/deudas?cliente=45678921  -> 200 {"entidad":"LUZ","cliente":"45678921","titular":"Rosa D.","recibos":[{"numero":"LUZ-9021","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:48:27.834] OBSERVADO Variante: nombre "Rosa", apellido "de la Muestra": Rosa D.
+[00:48:27.842] PUT /qa/recibos {"entidad":"LUZ","cliente":"45678922","numero":"LUZ-9022","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"titularNombre":"Ñusta","titularApellido":"Ávila"} -> 200 {"entidad":"LUZ","cliente":"45678922","numero":"LUZ-9022","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"estado":"PENDIENTE","montoEnEntidad":100,"pagadoEnEntidad":false}
+[00:48:27.918] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:28.130] GET /api/v1/entidades/LUZ/deudas?cliente=45678922  -> 200 {"entidad":"LUZ","cliente":"45678922","titular":"Ñusta Á.","recibos":[{"numero":"LUZ-9022","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:48:28.131] OBSERVADO Variante: nombre "Ñusta", apellido "Ávila": Ñusta Á.
+[00:48:28.138] PUT /qa/recibos {"entidad":"LUZ","cliente":"45678923","numero":"LUZ-9023","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"titularNombre":"Bodega","titularApellido":"Prueba S.A.C."} -> 200 {"entidad":"LUZ","cliente":"45678923","numero":"LUZ-9023","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"estado":"PENDIENTE","montoEnEntidad":100,"pagadoEnEntidad":false}
+[00:48:28.202] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:28.427] GET /api/v1/entidades/LUZ/deudas?cliente=45678923  -> 200 {"entidad":"LUZ","cliente":"45678923","titular":"Bodega P.","recibos":[{"numero":"LUZ-9023","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:48:28.427] OBSERVADO Variante: nombre "Bodega", apellido "Prueba S.A.C.": Bodega P.
+[00:48:28.435] PUT /qa/recibos {"entidad":"LUZ","cliente":"45678924","numero":"LUZ-9024","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"titularNombre":"Rosa","titularApellido":""} -> 200 {"entidad":"LUZ","cliente":"45678924","numero":"LUZ-9024","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"estado":"PENDIENTE","montoEnEntidad":100,"pagadoEnEntidad":false}
+[00:48:28.497] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:28.716] GET /api/v1/entidades/LUZ/deudas?cliente=45678924  -> 200 {"entidad":"LUZ","cliente":"45678924","titular":"Rosa P.","recibos":[{"numero":"LUZ-9024","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:48:28.716] OBSERVADO Variante: nombre "Rosa", apellido "": Rosa P.
+[00:48:28.724] PUT /qa/recibos {"entidad":"LUZ","cliente":"45678925","numero":"LUZ-9025","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"titularNombre":"Rosa-María","titularApellido":"Muestra"} -> 200 {"entidad":"LUZ","cliente":"45678925","numero":"LUZ-9025","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"estado":"PENDIENTE","montoEnEntidad":100,"pagadoEnEntidad":false}
+[00:48:28.784] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:28.999] GET /api/v1/entidades/LUZ/deudas?cliente=45678925  -> 200 {"entidad":"LUZ","cliente":"45678925","titular":"Rosa-María M.","recibos":[{"numero":"LUZ-9025","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:48:28.999] OBSERVADO Variante: nombre "Rosa-María", apellido "Muestra": Rosa-María M.
+[00:48:29.004] PUT /qa/recibos {"entidad":"LUZ","cliente":"45678926","numero":"LUZ-9026","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"titularNombre":"ROSA","titularApellido":"muestra"} -> 200 {"entidad":"LUZ","cliente":"45678926","numero":"LUZ-9026","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"estado":"PENDIENTE","montoEnEntidad":100,"pagadoEnEntidad":false}
+[00:48:29.051] POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:29.269] GET /api/v1/entidades/LUZ/deudas?cliente=45678926  -> 200 {"entidad":"LUZ","cliente":"45678926","titular":"ROSA M.","recibos":[{"numero":"LUZ-9026","periodo":"2026-03","vencimiento":"2026-04-15","monto":100,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:48:29.269] OBSERVADO Variante: nombre "ROSA", apellido "muestra": ROSA M.

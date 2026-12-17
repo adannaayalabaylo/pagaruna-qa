@@ -1,0 +1,99 @@
+[00:48:44.827] === HYP-12: Pantalla de 360 px y letra grande
+[00:48:44.827] FASE preparar
+[00:48:44.827] FASE preparar
+[00:48:44.833] POST /qa/reiniciar {"fechaHora":"2026-03-31T15:00:00","congelado":true} -> 200 {"fechaHora":"2026-03-31T15:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:48:45.166] NAVEGADOR POST /api/v1/sesiones  -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:45.182] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:48:45.182] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:48:45.590] FASE probar
+[00:48:45.859] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678901  -> 200 {"entidad":"LUZ","cliente":"45678901","titular":"Rosa M.","recibos":[{"numero":"LUZ-0001","periodo":"2026-03","vencimiento":"2026-04-15","monto":90,"pagable":true,"mensaje":null},{"numero":"LUZ-0002","periodo":"2026-04","vencimiento":"2026-05-15","mo
+[00:48:46.248] OBSERVADO normal: consulta: {"pantalla":"consulta","ancho":360,"anchoContenido":360,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:48:46.369] CAPTURA normal_1_consulta.png
+[00:48:46.402] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:48:46.806] OBSERVADO normal: confirmación: {"pantalla":"confirmación","ancho":360,"anchoContenido":360,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:48:46.878] CAPTURA normal_2_confirmar.png
+[00:48:46.882] OBSERVADO normal: texto de la confirmación: Confirma tu pago / Entidad / Luz Andina / Recibo / LUZ-0001 (2026-03) / Monto / S/ 90.00 / Comisión / S/ 1.50 / Total / S/ 91.50 / Saldo actual / S/ 5,000.00 / Saldo final / S/ 4,908.50 / Pagar S/ 91.50 / Volver
+[00:48:47.923] NAVEGADOR POST /api/v1/pagos [clave 3af4236e-aba6-4a0c-8f03-6c7da325f8a7] -> 201 {"mensaje":"Pago confirmado. Número de operación: 0000000001.","pago":{"id":"1f4f4219-7a71-4ba0-a44f-24e71f5ffb77","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"c
+[00:48:47.928] NAVEGADOR GET /api/v1/pagos/1f4f4219-7a71-4ba0-a44f-24e71f5ffb77  -> 200 {"mensaje":"Pago confirmado. Número de operación: 0000000001.","pago":{"id":"1f4f4219-7a71-4ba0-a44f-24e71f5ffb77","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"c
+[00:48:48.241] OBSERVADO normal: estado del pago: {"pantalla":"estado del pago","ancho":360,"anchoContenido":360,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:48:48.298] CAPTURA normal_3_estado.png
+[00:48:48.344] NAVEGADOR GET /api/v1/pagos?entidad=&desde=&hasta=&pagina=1  -> 200 {"pagina":1,"totalPaginas":1,"totalPagos":1,"pagos":[{"id":"1f4f4219-7a71-4ba0-a44f-24e71f5ffb77","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"comision":1.5,"tot
+[00:48:48.938] OBSERVADO normal: historial: {"pantalla":"historial","ancho":360,"anchoContenido":360,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":36}
+[00:48:49.041] CAPTURA normal_4_historial.png
+[00:48:49.044] OBSERVADO normal: texto del historial:  / Limpiar / 0000000001 / Luz Andina / LUZ-0001 / S/ 90.00 / S/ 1.50 / 31/03/2026 15:00:00 / Confirmado / Ver / Constancia / Anterior / Página 1 de 1 / Siguiente
+[00:48:49.176] CAPTURA normal_5_boton_constancia.png
+[00:48:49.207] OBSERVADO normal: constancia descargada: constancia-0000000001.pdf
+[00:48:49.207] FASE preparar
+[00:48:49.214] NAVEGADOR GET /api/v1/pagos/1f4f4219-7a71-4ba0-a44f-24e71f5ffb77/constancia  -> 200 "(PDF)"
+[00:48:49.215] POST /qa/reiniciar {"fechaHora":"2026-03-31T15:00:00","congelado":true} -> 200 {"fechaHora":"2026-03-31T15:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:48:49.215] NOTA: Letra grande: se abrió Chrome con tamaño de letra 24 en lugar de 16, que es lo que hace el ajuste "Muy grande" del navegador.
+[00:48:49.835] NAVEGADOR POST /api/v1/sesiones  -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:49.855] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:48:49.855] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:48:50.289] FASE probar
+[00:48:50.556] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678901  -> 200 {"entidad":"LUZ","cliente":"45678901","titular":"Rosa M.","recibos":[{"numero":"LUZ-0001","periodo":"2026-03","vencimiento":"2026-04-15","monto":90,"pagable":true,"mensaje":null},{"numero":"LUZ-0002","periodo":"2026-04","vencimiento":"2026-05-15","mo
+[00:48:50.931] OBSERVADO letra_grande: consulta: {"pantalla":"consulta","ancho":360,"anchoContenido":360,"letraBase":"24px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:48:51.032] CAPTURA letra_grande_1_consulta.png
+[00:48:51.066] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:48:51.461] OBSERVADO letra_grande: confirmación: {"pantalla":"confirmación","ancho":360,"anchoContenido":360,"letraBase":"24px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:48:51.540] CAPTURA letra_grande_2_confirmar.png
+[00:48:51.542] OBSERVADO letra_grande: texto de la confirmación: Confirma tu pago / Entidad / Luz Andina / Recibo / LUZ-0001 (2026-03) / Monto / S/ 90.00 / Comisión / S/ 1.50 / Total / S/ 91.50 / Saldo actual / S/ 5,000.00 / Saldo final / S/ 4,908.50 / Pagar S/ 91.50 / Volver
+[00:48:52.607] NAVEGADOR POST /api/v1/pagos [clave b9773ea7-a5a1-4da7-970a-5f9364bbf3ce] -> 201 {"mensaje":"Pago confirmado. Número de operación: 0000000001.","pago":{"id":"0690aa09-5eb9-4e95-9128-e2d3d959c3f1","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"c
+[00:48:52.616] NAVEGADOR GET /api/v1/pagos/0690aa09-5eb9-4e95-9128-e2d3d959c3f1  -> 200 {"mensaje":"Pago confirmado. Número de operación: 0000000001.","pago":{"id":"0690aa09-5eb9-4e95-9128-e2d3d959c3f1","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"c
+[00:48:52.907] OBSERVADO letra_grande: estado del pago: {"pantalla":"estado del pago","ancho":360,"anchoContenido":360,"letraBase":"24px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:48:52.994] CAPTURA letra_grande_3_estado.png
+[00:48:53.044] NAVEGADOR GET /api/v1/pagos?entidad=&desde=&hasta=&pagina=1  -> 200 {"pagina":1,"totalPaginas":1,"totalPagos":1,"pagos":[{"id":"0690aa09-5eb9-4e95-9128-e2d3d959c3f1","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"comision":1.5,"tot
+[00:48:53.638] OBSERVADO letra_grande: historial: {"pantalla":"historial","ancho":360,"anchoContenido":360,"letraBase":"24px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:48:53.730] CAPTURA letra_grande_4_historial.png
+[00:48:53.732] OBSERVADO letra_grande: texto del historial:  / Limpiar / 0000000001 / Luz Andina / LUZ-0001 / S/ 90.00 / S/ 1.50 / 31/03/2026 15:00:00 / Confirmado / Ver / Constancia / Anterior / Página 1 de 1 / Siguiente
+[00:48:53.806] CAPTURA letra_grande_5_boton_constancia.png
+[00:48:53.843] OBSERVADO letra_grande: constancia descargada: constancia-0000000001.pdf
+[00:48:53.843] FASE preparar
+[00:48:53.848] NAVEGADOR GET /api/v1/pagos/0690aa09-5eb9-4e95-9128-e2d3d959c3f1/constancia  -> 200 "(PDF)"
+[00:48:53.854] POST /qa/reiniciar {"fechaHora":"2026-03-31T15:00:00","congelado":true} -> 200 {"fechaHora":"2026-03-31T15:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:48:54.163] NAVEGADOR POST /api/v1/sesiones  -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:54.179] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:48:54.179] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:48:54.593] FASE investigar
+[00:48:54.860] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678901  -> 200 {"entidad":"LUZ","cliente":"45678901","titular":"Rosa M.","recibos":[{"numero":"LUZ-0001","periodo":"2026-03","vencimiento":"2026-04-15","monto":90,"pagable":true,"mensaje":null},{"numero":"LUZ-0002","periodo":"2026-04","vencimiento":"2026-05-15","mo
+[00:48:55.250] OBSERVADO horizontal: consulta: {"pantalla":"consulta","ancho":800,"anchoContenido":800,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:48:55.407] CAPTURA horizontal_1_consulta.png
+[00:48:55.459] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:48:55.853] OBSERVADO horizontal: confirmación: {"pantalla":"confirmación","ancho":800,"anchoContenido":800,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:48:55.959] CAPTURA horizontal_2_confirmar.png
+[00:48:55.964] OBSERVADO horizontal: texto de la confirmación: Confirma tu pago / Entidad / Luz Andina / Recibo / LUZ-0001 (2026-03) / Monto / S/ 90.00 / Comisión / S/ 1.50 / Total / S/ 91.50 / Saldo actual / S/ 5,000.00 / Saldo final / S/ 4,908.50 / Pagar S/ 91.50 / Volver
+[00:48:57.010] NAVEGADOR POST /api/v1/pagos [clave 931e31f6-7498-4b45-8734-ac697dc9f20a] -> 201 {"mensaje":"Pago confirmado. Número de operación: 0000000001.","pago":{"id":"56f9fcd0-4cf5-4d3b-b6f9-2d21d182b207","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"c
+[00:48:57.027] NAVEGADOR GET /api/v1/pagos/56f9fcd0-4cf5-4d3b-b6f9-2d21d182b207  -> 200 {"mensaje":"Pago confirmado. Número de operación: 0000000001.","pago":{"id":"56f9fcd0-4cf5-4d3b-b6f9-2d21d182b207","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"c
+[00:48:57.333] OBSERVADO horizontal: estado del pago: {"pantalla":"estado del pago","ancho":800,"anchoContenido":800,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:48:57.425] CAPTURA horizontal_3_estado.png
+[00:48:57.458] NAVEGADOR GET /api/v1/pagos?entidad=&desde=&hasta=&pagina=1  -> 200 {"pagina":1,"totalPaginas":1,"totalPagos":1,"pagos":[{"id":"56f9fcd0-4cf5-4d3b-b6f9-2d21d182b207","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"comision":1.5,"tot
+[00:48:58.060] OBSERVADO horizontal: historial: {"pantalla":"historial","ancho":800,"anchoContenido":800,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":36}
+[00:48:58.148] CAPTURA horizontal_4_historial.png
+[00:48:58.150] OBSERVADO horizontal: texto del historial:  / Limpiar / Operación	Entidad	Recibo	Monto	Comisión	Fecha y hora	Estado	Acciones / 0000000001	Luz Andina	LUZ-0001	S/ 90.00	S/ 1.50	31/03/2026 15:00:00	Confirmado / Ver / Constancia / Anterior / Página 1 de 1 / Siguiente
+[00:48:58.216] CAPTURA horizontal_5_boton_constancia.png
+[00:48:58.246] OBSERVADO horizontal: constancia descargada: constancia-0000000001.pdf
+[00:48:58.246] FASE preparar
+[00:48:58.248] NAVEGADOR GET /api/v1/pagos/56f9fcd0-4cf5-4d3b-b6f9-2d21d182b207/constancia  -> 200 "(PDF)"
+[00:48:58.252] POST /qa/reiniciar {"fechaHora":"2026-03-31T15:00:00","congelado":true} -> 200 {"fechaHora":"2026-03-31T15:00:00.000-05:00","congelado":true,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:48:58.496] NAVEGADOR POST /api/v1/sesiones  -> 200 {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:48:58.515] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:48:58.516] NAVEGADOR GET /api/v1/entidades  -> 200 {"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","digitos":8},{"codigo":"AGU","nombre":"Aguas del Valle","digitos":8},{"codigo":"EDU","nombre":"Instituto Amaru","digitos":8},{"codigo":"INT","nombre":"RedNube","digitos":10}]}
+[00:48:58.972] FASE investigar
+[00:48:59.240] NAVEGADOR GET /api/v1/entidades/LUZ/deudas?cliente=45678901  -> 200 {"entidad":"LUZ","cliente":"45678901","titular":"Rosa M.","recibos":[{"numero":"LUZ-0001","periodo":"2026-03","vencimiento":"2026-04-15","monto":90,"pagable":true,"mensaje":null},{"numero":"LUZ-0002","periodo":"2026-04","vencimiento":"2026-05-15","mo
+[00:48:59.629] OBSERVADO 320: consulta: {"pantalla":"consulta","ancho":320,"anchoContenido":320,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:48:59.715] CAPTURA 320_1_consulta.png
+[00:48:59.744] NAVEGADOR GET /api/v1/cuenta  -> 200 {"correo":"adanna.prueba@example.com","nombre":"Adanna Prueba","rol":"CLIENTE","saldo":5000,"comision":1.5,"limiteDiario":3000,"limiteUsado":0,"limiteDisponible":3000}
+[00:49:00.146] OBSERVADO 320: confirmación: {"pantalla":"confirmación","ancho":320,"anchoContenido":320,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:49:00.193] CAPTURA 320_2_confirmar.png
+[00:49:00.195] OBSERVADO 320: texto de la confirmación: Confirma tu pago / Entidad / Luz Andina / Recibo / LUZ-0001 (2026-03) / Monto / S/ 90.00 / Comisión / S/ 1.50 / Total / S/ 91.50 / Saldo actual / S/ 5,000.00 / Saldo final / S/ 4,908.50 / Pagar S/ 91.50 / Volver
+[00:49:01.243] NAVEGADOR POST /api/v1/pagos [clave f61e176b-11da-42cf-85b4-35a02257b2bf] -> 201 {"mensaje":"Pago confirmado. Número de operación: 0000000001.","pago":{"id":"976fc022-b8a9-4387-86a0-99688d7634f6","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"c
+[00:49:01.249] NAVEGADOR GET /api/v1/pagos/976fc022-b8a9-4387-86a0-99688d7634f6  -> 200 {"mensaje":"Pago confirmado. Número de operación: 0000000001.","pago":{"id":"976fc022-b8a9-4387-86a0-99688d7634f6","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"c
+[00:49:01.560] OBSERVADO 320: estado del pago: {"pantalla":"estado del pago","ancho":320,"anchoContenido":320,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":44}
+[00:49:01.611] CAPTURA 320_3_estado.png
+[00:49:01.648] NAVEGADOR GET /api/v1/pagos?entidad=&desde=&hasta=&pagina=1  -> 200 {"pagina":1,"totalPaginas":1,"totalPagos":1,"pagos":[{"id":"976fc022-b8a9-4387-86a0-99688d7634f6","numeroOperacion":"0000000001","entidad":"LUZ","entidadNombre":"Luz Andina","numeroRecibo":"LUZ-0001","periodo":"2026-03","monto":90,"comision":1.5,"tot
+[00:49:02.252] OBSERVADO 320: historial: {"pantalla":"historial","ancho":320,"anchoContenido":320,"letraBase":"16px","horizontal":false,"fuera":[],"cortados":[],"zonasConDesplazamiento":[],"altoMinimoBoton":36}
+[00:49:02.308] CAPTURA 320_4_historial.png
+[00:49:02.309] OBSERVADO 320: texto del historial:  / Limpiar / 0000000001 / Luz Andina / LUZ-0001 / S/ 90.00 / S/ 1.50 / 31/03/2026 15:00:00 / Confirmado / Ver / Constancia / Anterior / Página 1 de 1 / Siguiente
+[00:49:02.372] CAPTURA 320_5_boton_constancia.png
+[00:49:02.402] OBSERVADO 320: constancia descargada: constancia-0000000001.pdf
+[00:49:02.403] NAVEGADOR GET /api/v1/pagos/976fc022-b8a9-4387-86a0-99688d7634f6/constancia  -> 200 "(PDF)"

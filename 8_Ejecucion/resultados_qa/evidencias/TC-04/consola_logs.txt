@@ -1,0 +1,132 @@
+[00:30:35.517] === TC-04 [P4] Validar el largo y el formato del código de cliente según la entidad
+[00:30:35.517] --- F1 | Esperado: LUZ, código "4567890" (7 dígitos): HTTP 400 y "El código debe tener 8 dígitos." La entidad recibe 0 llamadas
+[00:30:35.521] QA POST /qa/reiniciar {} -> HTTP 200 (3 ms) {"fechaHora":"2026-12-16T00:30:35.518-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:35.525] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (3 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:35.554] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (28 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:35.556] adanna GET /api/v1/entidades/LUZ/deudas?cliente=4567890 -> HTTP 400 (1 ms) {"mensaje":"El código debe tener 8 dígitos."}
+[00:30:35.556] OK    HTTP | esperado: 400 | obtenido: 400
+[00:30:35.556] OK    Mensaje | esperado: El código debe tener 8 dígitos. | obtenido: El código debe tener 8 dígitos.
+[00:30:35.560] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:35.557-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:35.560] OK    Llamadas a la entidad | esperado: 0 | obtenido: 0
+[00:30:35.560] OK    No muestra recibos ni nombre | esperado: sí | obtenido: sí
+[00:30:35.560] --- F2 | Esperado: LUZ, código "45678901" (8 dígitos): HTTP 200. La entidad recibe 1 llamada
+[00:30:35.563] QA POST /qa/reiniciar {} -> HTTP 200 (3 ms) {"fechaHora":"2026-12-16T00:30:35.561-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:35.578] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (15 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:35.603] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (24 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:35.818] adanna GET /api/v1/entidades/LUZ/deudas?cliente=45678901 -> HTTP 200 (214 ms) {"entidad":"LUZ","cliente":"45678901","titular":"Rosa M.","recibos":[{"numero":"LUZ-0001","periodo":"2026-03","vencimiento":"2026-04-15","monto":90.00,"pagable":true,"mensaje":null},{"numero":"LUZ-0002","periodo":"2026-04","vencimiento":"2026-05-15","monto":80.00,"pagable":true,"mensaje":null},{"numero":"LUZ-0003","periodo":"2026-05","vencimiento":"2026-06-15","monto":75.00,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:30:35.818] OK    HTTP | esperado: 200 | obtenido: 200
+[00:30:35.822] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:35.819-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":1},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:35.822] OK    Llamadas a la entidad | esperado: 1 | obtenido: 1
+[00:30:35.822] OK    Código en la respuesta | esperado: 45678901 | obtenido: 45678901
+[00:30:35.822] OK    Trae recibos | esperado: sí | obtenido: sí
+[00:30:35.822] --- F3 | Esperado: LUZ, código "456789012" (9 dígitos): HTTP 400 y "El código debe tener 8 dígitos." La entidad recibe 0 llamadas
+[00:30:35.825] QA POST /qa/reiniciar {} -> HTTP 200 (2 ms) {"fechaHora":"2026-12-16T00:30:35.823-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:35.828] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (2 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:35.851] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (24 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:35.853] adanna GET /api/v1/entidades/LUZ/deudas?cliente=456789012 -> HTTP 400 (1 ms) {"mensaje":"El código debe tener 8 dígitos."}
+[00:30:35.853] OK    HTTP | esperado: 400 | obtenido: 400
+[00:30:35.853] OK    Mensaje | esperado: El código debe tener 8 dígitos. | obtenido: El código debe tener 8 dígitos.
+[00:30:35.856] QA GET /qa/estado -> HTTP 200 (2 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:35.854-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:35.856] OK    Llamadas a la entidad | esperado: 0 | obtenido: 0
+[00:30:35.856] OK    No muestra recibos ni nombre | esperado: sí | obtenido: sí
+[00:30:35.856] --- F4 | Esperado: INT, código "123456789" (9 dígitos): HTTP 400 y "El código debe tener 10 dígitos." La entidad recibe 0 llamadas
+[00:30:35.859] QA POST /qa/reiniciar {} -> HTTP 200 (2 ms) {"fechaHora":"2026-12-16T00:30:35.857-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:35.862] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (2 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:35.887] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (24 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:35.889] adanna GET /api/v1/entidades/INT/deudas?cliente=123456789 -> HTTP 400 (1 ms) {"mensaje":"El código debe tener 10 dígitos."}
+[00:30:35.889] OK    HTTP | esperado: 400 | obtenido: 400
+[00:30:35.889] OK    Mensaje | esperado: El código debe tener 10 dígitos. | obtenido: El código debe tener 10 dígitos.
+[00:30:35.893] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:35.890-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:35.893] OK    Llamadas a la entidad | esperado: 0 | obtenido: 0
+[00:30:35.893] OK    No muestra recibos ni nombre | esperado: sí | obtenido: sí
+[00:30:35.893] --- F5 | Esperado: INT, código "1234567890" (10 dígitos): HTTP 200. La entidad recibe 1 llamada
+[00:30:35.897] QA POST /qa/reiniciar {} -> HTTP 200 (4 ms) {"fechaHora":"2026-12-16T00:30:35.894-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:35.901] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (3 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:35.928] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (26 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:36.147] adanna GET /api/v1/entidades/INT/deudas?cliente=1234567890 -> HTTP 200 (219 ms) {"entidad":"INT","cliente":"1234567890","titular":"Andrés P.","recibos":[{"numero":"INT-0001","periodo":"2026-05","vencimiento":"2026-06-10","monto":89.90,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:30:36.147] OK    HTTP | esperado: 200 | obtenido: 200
+[00:30:36.153] QA GET /qa/estado -> HTTP 200 (6 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:36.148-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:36.154] OK    Llamadas a la entidad | esperado: 1 | obtenido: 1
+[00:30:36.154] OK    Código en la respuesta | esperado: 1234567890 | obtenido: 1234567890
+[00:30:36.154] OK    Trae recibos | esperado: sí | obtenido: sí
+[00:30:36.154] --- F6 | Esperado: INT, código "12345678901" (11 dígitos): HTTP 400 y "El código debe tener 10 dígitos." La entidad recibe 0 llamadas
+[00:30:36.159] QA POST /qa/reiniciar {} -> HTTP 200 (5 ms) {"fechaHora":"2026-12-16T00:30:36.155-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:36.164] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (4 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:36.196] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (32 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:36.198] adanna GET /api/v1/entidades/INT/deudas?cliente=12345678901 -> HTTP 400 (1 ms) {"mensaje":"El código debe tener 10 dígitos."}
+[00:30:36.198] OK    HTTP | esperado: 400 | obtenido: 400
+[00:30:36.198] OK    Mensaje | esperado: El código debe tener 10 dígitos. | obtenido: El código debe tener 10 dígitos.
+[00:30:36.202] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:36.199-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:36.202] OK    Llamadas a la entidad | esperado: 0 | obtenido: 0
+[00:30:36.202] OK    No muestra recibos ni nombre | esperado: sí | obtenido: sí
+[00:30:36.202] --- F7 | Esperado: AGU, código "4567890" (7 dígitos): HTTP 400 y "El código debe tener 8 dígitos." La entidad recibe 0 llamadas
+[00:30:36.206] QA POST /qa/reiniciar {} -> HTTP 200 (3 ms) {"fechaHora":"2026-12-16T00:30:36.203-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:36.209] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (3 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:36.234] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (25 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:36.236] adanna GET /api/v1/entidades/AGU/deudas?cliente=4567890 -> HTTP 400 (1 ms) {"mensaje":"El código debe tener 8 dígitos."}
+[00:30:36.236] OK    HTTP | esperado: 400 | obtenido: 400
+[00:30:36.236] OK    Mensaje | esperado: El código debe tener 8 dígitos. | obtenido: El código debe tener 8 dígitos.
+[00:30:36.240] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:36.237-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:36.240] OK    Llamadas a la entidad | esperado: 0 | obtenido: 0
+[00:30:36.240] OK    No muestra recibos ni nombre | esperado: sí | obtenido: sí
+[00:30:36.240] --- F8 | Esperado: EDU, código "001234567" (9 dígitos): HTTP 400 y "El código debe tener 8 dígitos." La entidad recibe 0 llamadas
+[00:30:36.243] QA POST /qa/reiniciar {} -> HTTP 200 (2 ms) {"fechaHora":"2026-12-16T00:30:36.241-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:36.246] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (3 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:36.272] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (25 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:36.273] adanna GET /api/v1/entidades/EDU/deudas?cliente=001234567 -> HTTP 400 (1 ms) {"mensaje":"El código debe tener 8 dígitos."}
+[00:30:36.273] OK    HTTP | esperado: 400 | obtenido: 400
+[00:30:36.273] OK    Mensaje | esperado: El código debe tener 8 dígitos. | obtenido: El código debe tener 8 dígitos.
+[00:30:36.277] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:36.274-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:36.277] OK    Llamadas a la entidad | esperado: 0 | obtenido: 0
+[00:30:36.277] OK    No muestra recibos ni nombre | esperado: sí | obtenido: sí
+[00:30:36.277] --- F9 | Esperado: LUZ, código "4567890A" (con una letra): HTTP 400 y "El código debe tener 8 dígitos." La entidad recibe 0 llamadas
+[00:30:36.280] QA POST /qa/reiniciar {} -> HTTP 200 (3 ms) {"fechaHora":"2026-12-16T00:30:36.278-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:36.283] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (2 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:36.308] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (25 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:36.310] adanna GET /api/v1/entidades/LUZ/deudas?cliente=4567890A -> HTTP 400 (1 ms) {"mensaje":"El código debe tener 8 dígitos."}
+[00:30:36.310] OK    HTTP | esperado: 400 | obtenido: 400
+[00:30:36.310] OK    Mensaje | esperado: El código debe tener 8 dígitos. | obtenido: El código debe tener 8 dígitos.
+[00:30:36.314] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:36.311-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:36.314] OK    Llamadas a la entidad | esperado: 0 | obtenido: 0
+[00:30:36.314] OK    No muestra recibos ni nombre | esperado: sí | obtenido: sí
+[00:30:36.314] --- F10 | Esperado: LUZ, código "" (vacío): HTTP 400 y "El código debe tener 8 dígitos." La entidad recibe 0 llamadas
+[00:30:36.317] QA POST /qa/reiniciar {} -> HTTP 200 (3 ms) {"fechaHora":"2026-12-16T00:30:36.315-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:36.320] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (2 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:36.346] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (25 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:36.347] adanna GET /api/v1/entidades/LUZ/deudas?cliente= -> HTTP 400 (1 ms) {"mensaje":"El código debe tener 8 dígitos."}
+[00:30:36.347] OK    HTTP | esperado: 400 | obtenido: 400
+[00:30:36.347] OK    Mensaje | esperado: El código debe tener 8 dígitos. | obtenido: El código debe tener 8 dígitos.
+[00:30:36.350] QA GET /qa/estado -> HTTP 200 (2 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:36.348-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:36.350] OK    Llamadas a la entidad | esperado: 0 | obtenido: 0
+[00:30:36.350] OK    No muestra recibos ni nombre | esperado: sí | obtenido: sí
+[00:30:36.350] --- F11 | Esperado: LUZ, código " 45678901 " (con un espacio a cada lado): HTTP 200. La entidad recibe 1 llamada
+[00:30:36.353] QA POST /qa/reiniciar {} -> HTTP 200 (2 ms) {"fechaHora":"2026-12-16T00:30:36.351-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:36.355] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (2 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:36.380] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (25 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:36.594] adanna GET /api/v1/entidades/LUZ/deudas?cliente=%2045678901%20 -> HTTP 200 (213 ms) {"entidad":"LUZ","cliente":"45678901","titular":"Rosa M.","recibos":[{"numero":"LUZ-0001","periodo":"2026-03","vencimiento":"2026-04-15","monto":90.00,"pagable":true,"mensaje":null},{"numero":"LUZ-0002","periodo":"2026-04","vencimiento":"2026-05-15","monto":80.00,"pagable":true,"mensaje":null},{"numero":"LUZ-0003","periodo":"2026-05","vencimiento":"2026-06-15","monto":75.00,"pagable":true,"mensaje":null}],"avisos":[]}
+[00:30:36.595] OK    HTTP | esperado: 200 | obtenido: 200
+[00:30:36.599] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:36.595-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":1},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:36.599] OK    Llamadas a la entidad | esperado: 1 | obtenido: 1
+[00:30:36.599] OK    Código en la respuesta | esperado: 45678901 | obtenido: 45678901
+[00:30:36.599] OK    Trae recibos | esperado: sí | obtenido: sí
+[00:30:36.599] --- DS-04 | Esperado: LUZ, código "4567 8901" (con un espacio en el medio): HTTP 400 y "El código debe tener 8 dígitos." La entidad recibe 0 llamadas
+[00:30:36.602] QA POST /qa/reiniciar {} -> HTTP 200 (3 ms) {"fechaHora":"2026-12-16T00:30:36.600-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:36.605] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (2 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:36.630] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (25 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:36.632] adanna GET /api/v1/entidades/LUZ/deudas?cliente=4567%208901 -> HTTP 400 (1 ms) {"mensaje":"El código debe tener 8 dígitos."}
+[00:30:36.632] OK    HTTP | esperado: 400 | obtenido: 400
+[00:30:36.632] OK    Mensaje | esperado: El código debe tener 8 dígitos. | obtenido: El código debe tener 8 dígitos.
+[00:30:36.636] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:36.633-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:36.636] OK    Llamadas a la entidad | esperado: 0 | obtenido: 0
+[00:30:36.636] OK    No muestra recibos ni nombre | esperado: sí | obtenido: sí
+[00:30:36.636] --- DS-13 | Esperado: LUZ, código "4567890😀" (con un emoji): HTTP 400 y "El código debe tener 8 dígitos." La entidad recibe 0 llamadas
+[00:30:36.640] QA POST /qa/reiniciar {} -> HTTP 200 (3 ms) {"fechaHora":"2026-12-16T00:30:36.638-05:00","congelado":false,"mensaje":"Datos y contadores reiniciados. Las sesiones se cerraron."}
+[00:30:36.644] QA POST /qa/codigo-verificacion {"codigo":"***"} -> HTTP 200 (3 ms) {"mensaje":"Los próximos pagos usarán el código indicado."}
+[00:30:36.671] SIN SESIÓN POST /api/v1/sesiones {"correo":"adanna.prueba@example.com","contrasena":"***"} -> HTTP 200 (27 ms) {"token":"***","rol":"CLIENTE","nombre":"Adanna Prueba"}
+[00:30:36.673] adanna GET /api/v1/entidades/LUZ/deudas?cliente=4567890%F0%9F%98%80 -> HTTP 400 (2 ms) {"mensaje":"El código debe tener 8 dígitos."}
+[00:30:36.673] OK    HTTP | esperado: 400 | obtenido: 400
+[00:30:36.673] OK    Mensaje | esperado: El código debe tener 8 dígitos. | obtenido: El código debe tener 8 dígitos.
+[00:30:36.677] QA GET /qa/estado -> HTTP 200 (3 ms) {"ambiente":"QA","reloj":{"fechaHora":"2026-12-16T00:30:36.674-05:00","congelado":false},"entidades":[{"codigo":"LUZ","nombre":"Luz Andina","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"AGU","nombre":"Aguas del Valle","consulta":{"respuesta":"NORMAL","demoraSegundos":0.200,"llamadas":0},"pago":{"respuesta":"CONFIRMA","demoraSegundos":1.000,"llamadas":0},"anulacion":{"respuesta":"ACEPTA","demoraSegundos":1.000,"llamadas":0}},{"codigo":"EDU","nombre":"Instituto Amaru","consulta":{"respuesta":"NORMAL","demoraSegundos":0.20...
+[00:30:36.677] OK    Llamadas a la entidad | esperado: 0 | obtenido: 0
+[00:30:36.677] OK    No muestra recibos ni nombre | esperado: sí | obtenido: sí
+[00:30:36.677] === TC-04 PASSED en 1160 ms

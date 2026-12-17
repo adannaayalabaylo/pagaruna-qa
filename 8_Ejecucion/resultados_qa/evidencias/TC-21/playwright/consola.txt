@@ -1,0 +1,96 @@
+[00:41:56.760] INICIO F1: constancia de un pago CONFIRMADO
+[00:42:13.147]   OK    NOTA: Números 0000000123 y 0000000124: se usan los que asigna la web, como permite CP-04. AGU-0001 se ajustó a S/ 45.00. Los otros 4 pagos son de recibos creados para la prueba.
+[00:42:13.147]   OK    ARCHIVO: F1_historial.png
+[00:42:13.147]   OK    Estado del pago 0000000004 | esperado: CONFIRMADO | obtenido: CONFIRMADO
+[00:42:13.147]   OK    El número de operación tiene 10 dígitos | esperado: true | obtenido: true
+[00:42:13.147]   OK    HTTP de la descarga | esperado: 200 | obtenido: 200
+[00:42:13.147]   OK    ARCHIVO: F1_constancia.pdf
+[00:42:13.148]   OK    El archivo es un PDF | esperado: %PDF- | obtenido: %PDF-
+[00:42:13.148]   OK    NOTA: Texto del PDF: PagaRuna / Constancia de pago / Número de operación / 0000000004 / Estado / Confirmado / Entidad / Luz Andina / Número de recibo / LUZ-0004 / Monto del recibo / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Fecha y hora de inicio / 31/03/2026 20:30:00 / Fecha y hora de confirmación / 31/03/2026 20:30:02 / Todas las horas son de Lima (UTC-5).
+[00:42:13.148]   OK    Número de operación en el PDF | esperado: 0000000004 | obtenido: 0000000004
+[00:42:13.148]   OK    Estado en el PDF | esperado: Confirmado | obtenido: Confirmado
+[00:42:13.148]   OK    Entidad en el PDF | esperado: Luz Andina | obtenido: Luz Andina
+[00:42:13.148]   OK    Número de recibo en el PDF | esperado: LUZ-0004 | obtenido: LUZ-0004
+[00:42:13.148]   OK    Monto del recibo en el PDF | esperado: S/ 120.00 | obtenido: S/ 120.00
+[00:42:13.148]   OK    Comisión en el PDF | esperado: S/ 1.50 | obtenido: S/ 1.50
+[00:42:13.148]   OK    Fecha y hora de inicio en el PDF | esperado: 31/03/2026 20:30:00 | obtenido: 31/03/2026 20:30:00
+[00:42:13.148]   OK    Fecha y hora de confirmación en el PDF | esperado: 31/03/2026 20:30:02 | obtenido: 31/03/2026 20:30:02
+[00:42:13.148]   OK    Marca ANULADO | esperado: false | obtenido: false
+[00:42:13.148] FIN F1: constancia de un pago CONFIRMADO: PASSED (489 ms)
+[00:42:13.148] INICIO F2: segunda descarga del mismo pago
+[00:42:13.546]   OK    HTTP de la descarga | esperado: 200 | obtenido: 200
+[00:42:13.546]   OK    ARCHIVO: F2_constancia.pdf
+[00:42:13.546]   OK    El archivo es un PDF | esperado: %PDF- | obtenido: %PDF-
+[00:42:13.546]   OK    NOTA: Texto del PDF: PagaRuna / Constancia de pago / Número de operación / 0000000004 / Estado / Confirmado / Entidad / Luz Andina / Número de recibo / LUZ-0004 / Monto del recibo / S/ 120.00 / Comisión / S/ 1.50 / Total / S/ 121.50 / Fecha y hora de inicio / 31/03/2026 20:30:00 / Fecha y hora de confirmación / 31/03/2026 20:30:02 / Todas las horas son de Lima (UTC-5).
+[00:42:13.546]   OK    Número de operación en el PDF | esperado: 0000000004 | obtenido: 0000000004
+[00:42:13.546]   OK    Estado en el PDF | esperado: Confirmado | obtenido: Confirmado
+[00:42:13.546]   OK    Entidad en el PDF | esperado: Luz Andina | obtenido: Luz Andina
+[00:42:13.546]   OK    Número de recibo en el PDF | esperado: LUZ-0004 | obtenido: LUZ-0004
+[00:42:13.546]   OK    Monto del recibo en el PDF | esperado: S/ 120.00 | obtenido: S/ 120.00
+[00:42:13.546]   OK    Comisión en el PDF | esperado: S/ 1.50 | obtenido: S/ 1.50
+[00:42:13.546]   OK    Fecha y hora de inicio en el PDF | esperado: 31/03/2026 20:30:00 | obtenido: 31/03/2026 20:30:00
+[00:42:13.546]   OK    Fecha y hora de confirmación en el PDF | esperado: 31/03/2026 20:30:02 | obtenido: 31/03/2026 20:30:02
+[00:42:13.546]   OK    Mismo contenido que la primera descarga | esperado: true | obtenido: true
+[00:42:13.546] FIN F2: segunda descarga del mismo pago: PASSED (396 ms)
+[00:42:13.546] INICIO F3: constancia de un pago ANULADO
+[00:42:13.972]   OK    Estado del pago 0000000001 | esperado: ANULADO | obtenido: ANULADO
+[00:42:13.972]   OK    HTTP de la descarga | esperado: 200 | obtenido: 200
+[00:42:13.972]   OK    ARCHIVO: F3_constancia.pdf
+[00:42:13.972]   OK    El archivo es un PDF | esperado: %PDF- | obtenido: %PDF-
+[00:42:13.972]   OK    NOTA: Texto del PDF: PagaRuna / Constancia de pago / ANULADO / Número de operación / 0000000001 / Estado / Anulado / Entidad / Aguas del Valle / Número de recibo / AGU-0001 / Monto del recibo / S/ 45.00 / Comisión / S/ 1.50 / Total / S/ 46.50 / Fecha y hora de inicio / 31/03/2026 10:00:00 / Fecha y hora de confirmación / 31/03/2026 10:00:00 / Fecha y hora de anulación / 31/03/2026 11:00:00 / Todas las horas son de Lima (UTC-5). / Este pago fue anulado y el dinero se devolvió al cliente.
+[00:42:13.972]   OK    Número de operación en el PDF | esperado: 0000000001 | obtenido: 0000000001
+[00:42:13.972]   OK    Estado en el PDF | esperado: Anulado | obtenido: Anulado
+[00:42:13.972]   OK    Entidad en el PDF | esperado: Aguas del Valle | obtenido: Aguas del Valle
+[00:42:13.972]   OK    Número de recibo en el PDF | esperado: AGU-0001 | obtenido: AGU-0001
+[00:42:13.972]   OK    Monto del recibo en el PDF | esperado: S/ 45.00 | obtenido: S/ 45.00
+[00:42:13.972]   OK    Comisión en el PDF | esperado: S/ 1.50 | obtenido: S/ 1.50
+[00:42:13.972]   OK    Fecha y hora de inicio en el PDF | esperado: 31/03/2026 10:00:00 | obtenido: 31/03/2026 10:00:00
+[00:42:13.972]   OK    Fecha y hora de anulación en el PDF | esperado: 31/03/2026 11:00:00 | obtenido: 31/03/2026 11:00:00
+[00:42:13.972]   OK    Marca ANULADO | esperado: true | obtenido: true
+[00:42:13.972] FIN F3: constancia de un pago ANULADO: PASSED (424 ms)
+[00:42:13.973] INICIO F4: sin constancia para un pago EN_PROCESO
+[00:42:14.488]   OK    Estado del pago 0000000005 | esperado: EN_PROCESO | obtenido: EN_PROCESO
+[00:42:14.488]   OK    Botón de constancia en el historial | esperado: 0 | obtenido: 0
+[00:42:14.488]   OK    Botón de constancia en el detalle | esperado: 0 | obtenido: 0
+[00:42:14.488]   OK    ARCHIVO: F4_en_proceso.png
+[00:42:14.488]   OK    NOTA: La pantalla no ofrece la descarga. El pedido se hizo directo desde el navegador, con la misma cuenta.
+[00:42:14.488]   OK    HTTP | esperado: 422 | obtenido: 422
+[00:42:14.488]   OK    Mensaje | esperado: Solo hay constancia para pagos confirmados o anulados. | obtenido: Solo hay constancia para pagos confirmados o anulados.
+[00:42:14.488] FIN F4: sin constancia para un pago EN_PROCESO: PASSED (514 ms)
+[00:42:14.489] INICIO F5: sin constancia para un pago RECHAZADO
+[00:42:14.973]   OK    Estado del pago 0000000003 | esperado: RECHAZADO | obtenido: RECHAZADO
+[00:42:14.973]   OK    Botón de constancia en el historial | esperado: 0 | obtenido: 0
+[00:42:14.973]   OK    Botón de constancia en el detalle | esperado: 0 | obtenido: 0
+[00:42:14.973]   OK    ARCHIVO: F5_rechazado.png
+[00:42:14.973]   OK    NOTA: La pantalla no ofrece la descarga. El pedido se hizo directo desde el navegador, con la misma cuenta.
+[00:42:14.973]   OK    HTTP | esperado: 422 | obtenido: 422
+[00:42:14.973]   OK    Mensaje | esperado: Solo hay constancia para pagos confirmados o anulados. | obtenido: Solo hay constancia para pagos confirmados o anulados.
+[00:42:14.973] FIN F5: sin constancia para un pago RECHAZADO: PASSED (482 ms)
+[00:42:14.973] INICIO F6: sin constancia para un pago PENDIENTE_CONFIRMACION
+[00:42:15.468]   OK    Estado del pago 0000000006 | esperado: PENDIENTE_CONFIRMACION | obtenido: PENDIENTE_CONFIRMACION
+[00:42:15.468]   OK    Botón de constancia en el historial | esperado: 0 | obtenido: 0
+[00:42:15.468]   OK    Botón de constancia en el detalle | esperado: 0 | obtenido: 0
+[00:42:15.468]   OK    ARCHIVO: F6_pendiente_confirmacion.png
+[00:42:15.468]   OK    NOTA: La pantalla no ofrece la descarga. El pedido se hizo directo desde el navegador, con la misma cuenta.
+[00:42:15.468]   OK    HTTP | esperado: 422 | obtenido: 422
+[00:42:15.468]   OK    Mensaje | esperado: Solo hay constancia para pagos confirmados o anulados. | obtenido: Solo hay constancia para pagos confirmados o anulados.
+[00:42:15.468] FIN F6: sin constancia para un pago PENDIENTE_CONFIRMACION: PASSED (493 ms)
+[00:42:15.469] INICIO F7: sin constancia para un pago REVERTIDO
+[00:42:15.913]   OK    Estado del pago 0000000002 | esperado: REVERTIDO | obtenido: REVERTIDO
+[00:42:15.913]   OK    Botón de constancia en el historial | esperado: 0 | obtenido: 0
+[00:42:15.913]   OK    Botón de constancia en el detalle | esperado: 0 | obtenido: 0
+[00:42:15.913]   OK    ARCHIVO: F7_revertido.png
+[00:42:15.913]   OK    NOTA: La pantalla no ofrece la descarga. El pedido se hizo directo desde el navegador, con la misma cuenta.
+[00:42:15.913]   OK    HTTP | esperado: 422 | obtenido: 422
+[00:42:15.913]   OK    Mensaje | esperado: Solo hay constancia para pagos confirmados o anulados. | obtenido: Solo hay constancia para pagos confirmados o anulados.
+[00:42:15.913] FIN F7: sin constancia para un pago REVERTIDO: PASSED (443 ms)
+[00:42:15.914] INICIO En conjunto: los PDF no traen el nombre del titular ni el código de cliente
+[00:42:16.266]   OK    PDF revisados | esperado: 3 | obtenido: 3
+[00:42:16.266]   OK    F1_constancia.pdf: trae el nombre del titular | esperado: false | obtenido: false
+[00:42:16.266]   OK    F1_constancia.pdf: trae el código de cliente | esperado: false | obtenido: false
+[00:42:16.266]   OK    F2_constancia.pdf: trae el nombre del titular | esperado: false | obtenido: false
+[00:42:16.266]   OK    F2_constancia.pdf: trae el código de cliente | esperado: false | obtenido: false
+[00:42:16.266]   OK    F3_constancia.pdf: trae el nombre del titular | esperado: false | obtenido: false
+[00:42:16.266]   OK    F3_constancia.pdf: trae el código de cliente | esperado: false | obtenido: false
+[00:42:16.266] FIN En conjunto: los PDF no traen el nombre del titular ni el código de cliente: PASSED (350 ms)
+[00:42:16.482] TC-21: PASSED
