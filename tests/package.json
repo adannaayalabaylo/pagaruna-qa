@@ -1,0 +1,12 @@
+{
+  "name": "pagaruna-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas automatizadas de PagaRuna: API, interfaz y carga",
+  "scripts": {
+    "test": "node ../8_Ejecucion/playwright/node_modules/@playwright/test/cli.js test",
+    "api": "npm test -- --project=api",
+    "ui": "npm test -- --project=ui",
+    "load": "npm test -- --project=load"
+  }
+}

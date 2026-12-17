@@ -20,6 +20,7 @@ La web se construyó con **Claude Code**, a partir de las historias de usuario r
 | `8_Ejecucion` | Pruebas con Playwright, reporte de ejecución y evidencias |
 | `9_Presentacion` | Presentación del proyecto |
 | `10_Entrega` | Copia de los 5 documentos principales |
+| `tests` | 112 pruebas automatizadas, basadas en parte de los 25 casos y agregadas después del reporte. Se corren con `npm.cmd --prefix tests test`; antes, lee [tests/README.md](tests/README.md) |
 | `.claude` | Agente y skills de QA usados con Claude Code |
 
 ## Agente y skills de QA
